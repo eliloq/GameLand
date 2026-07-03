@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>گیم لند</title>
+
+    <!-- استایل هدر و فوتر اصلی -->
+    <link rel="stylesheet" href="./style/headerStyle.css" />
+    <link rel="stylesheet" href="./style/watchdogs.css">
+
+</head>
+
+<body>
+
+<!-- ========== SITE HEADER START ========== -->
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+
+        <!-- لوگو -->
+        <a href="./index.html" class="logo">
+            <img src="images/Asset 4.png" class="hlogo" alt="گیم لند">
+        </a>
+
+        <!-- ناوبار دسکتاپ -->
+        <nav class="navbar">
+            <a href="./index.html">صفحه اصلی</a>
+            <a href="./accesories.html">محصولات</a>
+            <a href="./aboutus.html">درباره ما</a>
+            <a href="./contactus.html">ارتباط با ما</a>
+        </nav>
+
+        <!-- آیکون‌ها -->
+        <div class="iicon">
+
+            <!-- تاگل تم (دسکتاپ) -->
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم">
+                <svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="4.5"/>
+                    <line x1="12" y1="2" x2="12" y2="4"/>
+                    <line x1="12" y1="20" x2="12" y2="22"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="2" y1="12" x2="4" y2="12"/>
+                    <line x1="20" y1="12" x2="22" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <span class="toggle-ball"></span>
+                <svg class="moon" width="14" height="14" viewBox="0 0 24 24"
+                     fill="currentColor" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+
+            <div class="header-divider"></div>
+
+            <!-- جستجو -->
+            <button type="button" class="icon-btn" id="search-btn" aria-label="جستجو">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </button>
+
+            <!-- سبد خرید -->
+            <button type="button" class="icon-btn" id="cart-btn" aria-label="سبد خرید">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 01-8 0"/>
+                </svg>
+                <span id="cart-count">0</span>
+            </button>
+
+            <!-- کاربر -->
+            <button type="button" class="icon-btn" id="login-btn" aria-label="ورود">
+                <svg viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="2.2">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+            </button>
+
+            <!-- علاقه‌مندی -->
+            <button type="button" class="icon-btn" id="fav-btn" aria-label="علاقه‌مندی‌ها">
+                <svg viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.5">
+                    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                </svg>
+                <span id="fav-count">0</span>
+            </button>
+
+            <!-- همبرگر موبایل -->
+            <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="منو">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <!-- فرم جستجو -->
+        <form class="search-form" id="searchForm" onsubmit="return false">
+            <input type="search" placeholder="جستجو کنید..." aria-label="جستجو">
+            <button type="submit" class="search-submit">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </button>
+        </form>
+
+        <!-- باکس لاگین -->
+        <div class="login-form" id="loginBox">
+            <h3>ورود یا ثبت نام</h3>
+            <a href="./login.html" class="login-btn-link">ورود</a>
+            <a href="./register.html" class="login-btn-link">ثبت نام</a>
+        </div>
+
+    </header>
+
+    <div class="header-spacer"></div>
+
+    <!-- ========== سبد خرید کشویی ========== -->
+    <div id="cart-panel">
+        <div id="cart-header">
+            <h2>سبد خرید شما</h2>
+            <button id="close-cart">✕</button>
+        </div>
+        <div id="cart-items"></div>
+        <div id="cart-footer">
+            <div id="cart-total">مجموع: ۰ تومان</div>
+            <button id="view-cart">مشاهده سبد خرید</button>
+            <button id="checkout-btn">تسویه حساب</button>
+        </div>
+    </div>
+
+    <!-- ========== OVERLAY ========== -->
+    <div class="menu-overlay" id="menu-overlay"></div>
+
+    <!-- ========== SIDE MENU ========== -->
+    <nav class="side-menu" id="side-menu">
+        <div class="side-menu-top">
+            <button class="close-menu-btn" id="close-menu-btn">&times;</button>
+            <button type="button" class="theme-toggle-mobile" id="themeToggleMobile" aria-label="تغییر تم">
+                <svg class="sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="4.5"/>
+                    <line x1="12" y1="2" x2="12" y2="4"/>
+                    <line x1="12" y1="20" x2="12" y2="22"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="2" y1="12" x2="4" y2="12"/>
+                    <line x1="20" y1="12" x2="22" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <span class="toggle-ball"></span>
+                <svg class="moon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+        <a href="./index.html">صفحه اصلی</a>
+        <a href="./accesories.html">محصولات</a>
+        <a href="./aboutus.html">درباره ما</a>
+        <a href="./contactus.html">ارتباط با ما</a>
+    </nav>
+<!-- ========== SITE HEADER END ========== -->
+
+    <!-- ========== محتوای اصلی صفحه Watch Dogs ========== -->
+
+    <div class="hacker-pattern"></div>
+    <div class="data-pattern"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="dedsec-symbol">
+        <svg viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="40" stroke="#B76BD6" stroke-width="1.5" fill="none"/>
+            <path d="M30 50 L45 35 L60 50 L45 65 Z" stroke="#674BD2" stroke-width="1.5" fill="none"/>
+            <circle cx="45" cy="45" r="3" fill="#B76BD6"/>
+            <circle cx="55" cy="55" r="3" fill="#B76BD6"/>
+            <path d="M35 35 L65 65 M65 35 L35 65" stroke="#674BD2" stroke-width="0.8"/>
+            <text x="50" y="85" text-anchor="middle" fill="#B76BD6" font-size="12" font-weight="bold" opacity="0.6">DEDSEC</text>
+        </svg>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="article-header">
+        <img src="images/mor3.jpg" class="header-image" alt="Watch Dogs: Legion" onerror="this.src='https://placehold.co/1920x1080/674BD2/white?text=Watch+Dogs+Legion'">
+        <div class="header-overlay"></div>
+        <div class="header-glow"></div>
+        <div class="header-content">
+            <div class="article-title">
+                <span class="game-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">
+                        <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" fill="none"/>
+                        <path d="M8 10H16" stroke="currentColor"/>
+                        <path d="M8 14H12" stroke="currentColor"/>
+                    </svg>
+                     مقاومت دیجیتال 
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="3" stroke="currentColor"/>
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" stroke="currentColor" fill="none"/>
+                    </svg>
+                </span>
+                <h1>Watch Dogs: Legion<br>لندن در تسخیر فناوری</h1>
+                <p>هر کسی می‌تواند یک قهرمان باشد. به مقاومت بپیوندید و لندن را از چنگال سیستم نجات دهید</p>
+                <div class="article-meta">
+                    <span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#B76BD6" stroke-width="1.5">
+                            <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor"/>
+                            <path d="M8 2V6M16 2V6M3 10H21" stroke="currentColor"/>
+                        </svg>
+                        انتشار: ۲۹ اکتبر ۲۰۲۰
+                    </span>
+                    <span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#B76BD6" stroke-width="1.5">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke="currentColor" fill="none"/>
+                        </svg>
+                        امتیاز: ۸.۲/۱۰
+                    </span>
+                    <span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#B76BD6" stroke-width="1.5">
+                            <rect x="2" y="6" width="20" height="12" rx="2" stroke="currentColor"/>
+                            <path d="M8 12H16" stroke="currentColor"/>
+                        </svg>
+                        پلتفرم: PS5, Xbox, PC
+                    </span>
+                    <span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#B76BD6" stroke-width="1.5">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" stroke="currentColor"/>
+                            <path d="M12 6v6l4 2" stroke="currentColor"/>
+                        </svg>
+                        تکنولوژی: هر نفر قابل بازی
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="article-container">
+        <div class="intro-card">
+            <p>Watch Dogs: Legion بازیکنان را به لندن آینده‌نگر می‌برد، شهری که توسط رژیم ستمگر Albion تحت کنترل کامل است. شما به عنوان عضو گروه مقاومت DedSec، باید شهر را آزاد کنید - اما با یک تفاوت بزرگ: در این نسخه، هر شهروند لندن می‌تواند عضو تیم شما
+                باشد و قابلیت‌های منحصر به فرد خود را به جریان مبارزه اضافه کند.</p>
+            <p>در این مقاله به بررسی کامل سیستم "بازی به عنوان هر کس"، قابلیت‌های هکری پیشرفته، گیم‌پلی و هر آنچه باید درباره Watch Dogs: Legion بدانید می‌پردازیم.</p>
+            <div class="quote">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#B76BD6" stroke-width="2">
+                    <path d="M10 11h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1z" stroke="currentColor"/>
+                    <path d="M19 11h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1z" stroke="currentColor"/>
+                    <path d="M10 20h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1z" stroke="currentColor"/>
+                    <path d="M19 20h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1z" stroke="currentColor"/>
+                </svg> Watch Dogs: Legion با سیستم انقلابی "بازی به عنوان هر کس"، تجربه‌ای کاملاً جدید و منحصر به فرد در دنیای بازی‌های جهان باز خلق کرده است.
+                <div style="margin-top: 12px; font-size: 0.85rem; color: #B76BD6;">— نقد IGN</div>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="#B76BD6" stroke-width="1.5" fill="none"/>
+                        <path d="M12 2L12 12L17 17" stroke="#B76BD6" stroke-width="1.5"/>
+                        <circle cx="12" cy="12" r="2" fill="#B76BD6"/>
+                    </svg>
+                </div>
+                <h4>بازی به عنوان هر کس</h4>
+                <p>بیش از ۹ میلیون شخصیت قابل بازی با مهارت‌ها و پیشینه‌های منحصر به فرد</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="2" y="6" width="20" height="12" rx="2" stroke="#B76BD6" stroke-width="1.5" fill="none"/>
+                        <path d="M8 10H16" stroke="#B76BD6" stroke-width="1.5"/>
+                        <path d="M8 14H12" stroke="#B76BD6" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <h4>قابلیت‌های هکری</h4>
+                <p>هک کردن وسایل نقلیه، دوربین‌ها، پهپادها و کل سیستم شهر لندن</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M4 4L20 20M20 4L4 20" stroke="#B76BD6" stroke-width="1.5"/>
+                        <circle cx="12" cy="12" r="10" stroke="#B76BD6" stroke-width="1.5" fill="none"/>
+                    </svg>
+                </div>
+                <h4>مقاومت DedSec</h4>
+                <p>آزادسازی مناطق لندن و نبرد با دشمنان قدرتمند Albion و SIRS</p>
+            </div>
+        </div>
+
+        <div class="read-more-section">
+            <div class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#B76BD6" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor"/>
+                    <path d="M12 8v4l3 3" stroke="currentColor"/>
+                </svg>
+                <span>جزئیات کامل Watch Dogs: Legion</span>
+            </div>
+            <div class="content-text" id="shortContent">
+                <p>🔓 سیستم انقلابی "بازی به عنوان هر کس" با بیش از ۹ میلیون شخصیت</p>
+                <p>🌍 لندن آینده‌نگر با جزئیات کامل و گرافیک Ray-Tracing</p>
+                <p>🕹️ قابلیت‌های هکری پیشرفته و مأموریت‌های متنوع</p>
+            </div>
+
+            <div id="fullContent" class="full-content">
+                <div class="content-text">
+                    <h3>🎭 سیستم انقلابی: بازی به عنوان هر کس</h3>
+                    <p>نوآوری اصلی Watch Dogs: Legion در سیستم "Play as Anyone" نهفته است. برخلاف نسخه‌های قبلی که یک شخصیت اصلی داشتید، در این نسخه می‌توانید هر شهروند لندن را استخدام کنید و با او بازی کنید. هر شخصیت دارای مهارت‌ها، سلاح‌ها، وسایل نقلیه
+                        و حتی صدای منحصر به فرد است.</p>
+
+                    <h3>👥 انواع شخصیت‌های قابل بازی</h3>
+                    <p>بازی بیش از ۲۰ نوع شخصیت مختلف را شامل می‌شود که هرکدام قابلیت‌های ویژه‌ای دارند:</p>
+                    <ul class="feature-list">
+                        <li><strong>هکر حرفه‌ای:</strong> دسترسی به قابلیت‌های هکری پیشرفته و پهپادهای تهاجمی</li>
+                        <li><strong>جاسوس مخفی:</strong> دارای ماشین جاسوسی با قابلیت نامرئی‌سازی و چتر نجات</li>
+                        <li><strong>خبرنگار تحقیق:</strong> قابلیت فریب دادن نگهبانان و دسترسی به اطلاعات محرمانه</li>
+                        <li><strong>کهنه سرباز نظامی:</strong> دارای تجهیزات نظامی پیشرفته و پهپاد رزمی</li>
+                        <li><strong>پرستار/پزشک:</strong> قابلیت احیای سریع همراهان و ساخت داروهای پیشرفته</li>
+                        <li><strong>راننده مسابقه:</strong> دسترسی به خودروهای سریع و قابلیت رانندگی حرفه‌ای</li>
+                    </ul>
+
+                    <h3>🌆 لندن آینده‌نگر</h3>
+                    <p>لندن در Watch Dogs: Legion با جزئیات خیره‌کننده‌ای طراحی شده است. مناطق معروف مانند Big Ben، برج لندن، کاخ باکینگهام و میدان ترافالگار با دقت بالا شبیه‌سازی شده‌اند. شهر به ۸ منطقه مختلف تقسیم شده که هر منطقه توسط یک دشمن خاص کنترل
+                        می‌شود.
+                    </p>
+
+                    <ul class="feature-list">
+                        <li><strong>منطقه سیتی (City of London):</strong> مرکز مالی تحت کنترل Albion</li>
+                        <li><strong>وست‌پاستر (Westminster):</strong> منطقه دولتی با امنیت فوق‌العاده بالا</li>
+                        <li><strong>کمدن (Camden):</strong> منطقه هنری با فناوری‌های روشنایی پیشرفته</li>
+                        <li><strong>لندن شرقی (East London):</strong> منطقه صنعتی با فضای تاریک و مرموز</li>
+                    </ul>
+
+                    <h3>🕹️ قابلیت‌های هکری پیشرفته</h3>
+                    <p>سیستم هکری در Legion بسیار پیشرفته‌تر از نسخه‌های قبلی است. شما می‌توانید انواع وسایل نقلیه (از ماشین و موتور گرفته تا پهپادهای بزرگ حمل و نقل)، دوربین‌های مداربسته، سیستم‌های دفاعی و حتی سلاح‌های دشمن را هک کنید. قابلیت Spider-Bot
+                        که یک ربات عنکبوتی کوچک است، به شما اجازه می‌دهد وارد مکان‌های غیرقابل دسترس شوید.</p>
+
+                    <div class="quote">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#B76BD6" stroke-width="2">
+                            <path d="M10 11h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1z" stroke="currentColor"/>
+                            <path d="M19 11h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1z" stroke="currentColor"/>
+                            <path d="M10 20h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1z" stroke="currentColor"/>
+                            <path d="M19 20h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1z" stroke="currentColor"/>
+                        </svg> Watch Dogs: Legion ترکیبی هوشمندانه از داستان جذاب، گیم‌پلی خلاقانه و سیستم انقلابی استخدام شخصیت‌هاست.
+                        <div style="margin-top: 12px; font-size: 0.85rem;">— GameSpot</div>
+                    </div>
+
+                    <h3>🎮 حالت آنلاین و همکاری</h3>
+                    <p>حالت آنلاین Watch Dogs: Legion شامل مأموریت‌های همکاری ۴ نفره، مبارزات PvP و رویدادهای زنده فصلی است. شما می‌توانید تیم خود را تشکیل دهید و به ماموریت‌های چالش‌برانگیز بروید یا در برابر تیم‌های دیگر در مسابقات هکری شرکت کنید.</p>
+
+                    <h3>📊 آمار و ارقام شگفت‌انگیز</h3>
+                    <ul class="feature-list">
+                        <li>بیش از ۹ میلیون شخصیت منحصر به فرد قابل بازی</li>
+                        <li>۲۰ نوع شخصیت اصلی با مهارت‌های مختلف</li>
+                        <li>۸ منطقه قابل آزادسازی در شهر لندن</li>
+                        <li>بیش از ۵۰ نوع وسیله نقلیه قابل هک و رانندگی</li>
+                        <li>۳۰ ساعت محتوای اصلی داستان + ۲۰ ساعت محتوای جانبی</li>
+                        <li>پشتیبانی کامل از Ray-Tracing و DLSS روی PC و نسل ۹</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button class="read-more-btn" id="readMoreBtn">
+                <span id="btnText">بیشتر بخوانید</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                    <path d="M6 9l6 6 6-6" stroke="currentColor"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="gallery-section">
+            <div class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#B76BD6" stroke-width="1.5">
+                    <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor"/>
+                    <path d="M8 12h8M12 8v8" stroke="currentColor"/>
+                </svg>
+                <span>گالری تصاویر Watch Dogs: Legion</span>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/mor2.jpg" alt="London">
+                    <div class="gallery-overlay">لندن آینده‌نگر</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/mor4.jpg" alt="Hacking">
+                    <div class="gallery-overlay">قابلیت‌های هکری</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/mor3.jpg" alt="Characters">
+                    <div class="gallery-overlay">هر کس می‌تواند قهرمان باشد</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-to-top" id="backToTop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor"/>
+        </svg>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="row">
+            <div class="col">
+                <img src="images/logo6.png" class="flogo" alt="Game Shop Logo">
+                <p>فروشگاه بازی ارائه‌دهنده انواع کنسول‌های بازی، بازی‌های PS4 و PS5 و سایر لوازم جانبی</p>
+            </div>
+            <div class="col">
+                <h3>دسترسی سریع</h3>
+                <ul>
+                    <li><a href="./wishlist.html">لیست علاقه‌مندی‌ها</a></li>
+                    <li><a href="./accesories.html">لوازم جانبی</a></li>
+                    <li><a href="./aboutus.html">درباره ما</a></li>
+                    <li><a href="./contactus.html">تماس با ما</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>اطلاعات تماس</h3>
+                <ul>
+                    <li><a href="tel:22161112">22161112</a></li>
+                    <li><a href="#">08:00 - 21:00</a></li>
+                    <li><a href="#"> تهران، خیابان ولیعصر</a></li>
+                    <li><a href="mailto:GameShop@gmail.com"> GameShop@gmail.com</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>با ما در ارتباط باشید</h3>
+                <div class="footer-fav-wrap">
+                    <button type="button" class="icon-btn fav-btn"><img src="images/1.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/2.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/3.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/4.png" alt="icon" class="icon-img heart-icon"></button>
+                </div>
+                <form action="" method="post">
+                    <input type="email" placeholder="ایمیل خود را وارد کنید" required>
+                    <button type="submit">→</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+    <script src="./js/header&footer.js"></script>
+    <script>
+        // ========== اسکریپت‌های اختصاصی ==========
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+            for (let i = 0; i < 90; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 60 + 15;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 16 + 10 + 's';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        const readMoreBtn = document.getElementById("readMoreBtn");
+        const fullContent = document.getElementById("fullContent");
+        const btnText = document.getElementById("btnText");
+
+        if (readMoreBtn) {
+            readMoreBtn.onclick = () => {
+                const isOpen = fullContent.classList.contains("show");
+                if (isOpen) {
+                    fullContent.classList.remove("show");
+                    btnText.textContent = "بیشتر بخوانید";
+                } else {
+                    fullContent.classList.add("show");
+                    btnText.textContent = "بستن";
+                }
+            };
+        }
+
+        window.addEventListener("scroll", () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            const progressBar = document.getElementById("progressBar");
+            if (progressBar) progressBar.style.width = scrolled + "%";
+        });
+
+        const backToTop = document.getElementById("backToTop");
+        if (backToTop) {
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 300) {
+                    backToTop.classList.add("show");
+                } else {
+                    backToTop.classList.remove("show");
+                }
+            });
+            backToTop.onclick = () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            };
+        }
+    </script>
+</body>
+
+</html>

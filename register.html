@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ثبت نام | سرزمین بازی</title>
+    <link rel="stylesheet" href="./style/register.css" />
+    <link rel="icon" href="./images/logo5.png" />
+</head>
+
+<body dir="rtl">
+    <div class="container">
+        <div class="logo" style="background: url(./images/logo5.png); background-size:80% auto; background-repeat: no-repeat; background-position: center;">
+        </div>
+        <div class="title">سرزمین بازی</div>
+        <div class="fields">
+            <div class="Username">
+                <svg class="svg-icon" viewBox="0 0 20 20">
+                    <i class="fa fa-user-o" aria-hidden="true" style="height: 22px; margin: 0 10px -4px -15px; color: #757575;"></i>
+                </svg>
+                <input type="text" placeholder="نام کامل" class="user-input" id="username" required />
+            </div>
+
+            <div class="email">
+                <svg class="svg-icon" viewBox="0 0 20 20">
+                    <i class="fa fa-envelope" aria-hidden="true" style="height: 22px; margin: 0 10px -4px -15px; color: #757575;"></i>
+                </svg>
+                <input type="text" placeholder="ایمیل" class="email-input" id="email" required />
+            </div>
+
+            <div class="password">
+                <svg class="svg-icon" viewBox="0 0 20 20">
+                    <i class="fa fa-lock" aria-hidden="true" style="height: 22px; margin: 0 10px -4px -15px; color: #757575;"></i>
+                </svg>
+                <input type="password" placeholder="رمز عبور" class="pass-input" id="password" required />
+            </div>
+        </div>
+
+        <button type="submit" class="login-btn" id="register">ثبت نام</button>
+        <button type="button" class="back-btn" onclick="window.location.href='index.html'">بازگشت به صفحه اصلی</button>
+
+        <div class="login-link">
+            <p>حساب کاربری دارید؟ <a href="login.html">همین حالا وارد شوید</a></p>
+        </div>
+    </div>
+    <script src="./js/userStorage.js"></script>
+    <script src="./js/header&footer.js"></script>
+    <script src="./js/register.js"></script>
+</body>
+
+</html>

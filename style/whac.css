@@ -1,0 +1,400 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* Whac-A-Mole Game Styles */
+
+.whac-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+@media (min-height: 800px) {
+  .whac-container {
+    max-width: 480px;
+  }
+}
+
+@media (max-height: 720px) {
+  .whac-container {
+    max-width: 360px;
+  }
+  .whac-header {
+    margin-bottom: 0.5rem !important;
+  }
+  .whac-grid {
+    margin-bottom: 0.5rem !important;
+    padding: 0.5rem !important;
+    gap: 0.5rem !important;
+  }
+}
+
+.whac-header {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  font-family: var(--font-mono);
+}
+
+.whac-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.whac-stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.whac-stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 8px currentColor;
+}
+
+/* 3x3 Gaming Grid */
+.whac-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  width: 100%;
+  aspect-ratio: 1;
+  background: rgba(18, 20, 29, 0.5);
+  padding: 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(157, 78, 223, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  backdrop-filter: blur(8px);
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.whac-hole {
+  position: relative;
+  background: rgba(10, 11, 16, 0.8);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.8),
+              0 0 0 rgba(157, 78, 223, 0);
+  overflow: hidden;
+  aspect-ratio: 1;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='none' stroke='%2300f0ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 12-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9'/%3E%3Cpath d='M17.64 15 21 12l-6-6-3 3.36'/%3E%3Cpath d='m2 2 4 4'/%3E%3Cpath d='m11 4 1-1'/%3E%3Cpath d='m18 8 1-1'/%3E%3Cpath d='m17 2 1 1'/%3E%3Cpath d='m22 6-1 1'/%3E%3C/svg%3E") 16 16, pointer;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.whac-hole::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 25%;
+  background: linear-gradient(to top, rgba(13, 14, 18, 0.9) 20%, rgba(13, 14, 18, 0));
+  z-index: 5;
+  pointer-events: none;
+}
+
+.whac-grid.active .whac-hole {
+  border-color: rgba(157, 78, 223, 0.15);
+}
+
+/* Cyber Target Base Style */
+.whac-target {
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  width: 90%;
+  height: 85%;
+  transform: translateY(115%);
+  transition: transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 2;
+  user-select: none;
+}
+
+.whac-target.up {
+  transform: translateY(0);
+}
+
+.whac-target-inner {
+  width: 80%;
+  height: 80%;
+  border-radius: 40px 40px 10px 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.5);
+  transition: transform 0.1s;
+}
+
+.whac-target.hit .whac-target-inner {
+  transform: scaleY(0.4) scaleX(1.3);
+  transition: transform 0.05s;
+}
+
+/* Cyber Mole (Normal) */
+.target-normal .whac-target-inner {
+  background: linear-gradient(135deg, #1e1b4b 0%, #3b0764 100%);
+  border: 2px solid var(--primary);
+  box-shadow: 0 -4px 15px var(--primary-glow);
+}
+
+/* Cyber Mole (Golden) */
+.target-golden .whac-target-inner {
+  background: linear-gradient(135deg, #78350f 0%, #b45309 100%);
+  border: 2px solid var(--gold);
+  box-shadow: 0 -4px 15px var(--gold-glow);
+}
+
+/* Cyber Bomb Spikes */
+.target-bomb .whac-target-inner {
+  background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 100%);
+  border: 2px solid var(--accent);
+  box-shadow: 0 -4px 15px var(--accent-glow);
+  border-radius: 50%;
+  width: 75%;
+  height: 75%;
+  animation: bomb-pulsate 0.6s infinite alternate;
+}
+
+/* Facial features of Cyber Targets using CSS shapes & SVG concepts */
+.cyber-visor {
+  width: 75%;
+  height: 18px;
+  background: var(--secondary);
+  border-radius: 8px;
+  margin-top: 15%;
+  position: relative;
+  box-shadow: 0 0 10px var(--secondary-glow);
+  overflow: hidden;
+}
+
+.target-golden .cyber-visor {
+  background: #fff;
+  box-shadow: 0 0 12px #fff;
+}
+
+.target-bomb .cyber-visor {
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
+  width: 65%;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.cyber-visor-glow {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+  animation: visor-scan 1.5s infinite linear;
+}
+
+.cyber-details {
+  font-size: 0.55rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  margin-top: 4px;
+  text-transform: uppercase;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.target-normal .cyber-details {
+  color: var(--primary);
+}
+
+.target-golden .cyber-details {
+  color: var(--gold);
+}
+
+.target-bomb .cyber-details {
+  color: var(--accent);
+}
+
+/* Red bomb fuse */
+.cyber-fuse {
+  position: absolute;
+  top: -12px;
+  width: 3px;
+  height: 12px;
+  background: #cbd5e1;
+  left: calc(50% - 1.5px);
+}
+
+.cyber-fuse-spark {
+  position: absolute;
+  top: -16px;
+  width: 8px;
+  height: 8px;
+  background: #f97316;
+  border-radius: 50%;
+  left: calc(50% - 4px);
+  box-shadow: 0 0 8px #f97316;
+  animation: spark-flicker 0.2s infinite;
+}
+
+/* Animations */
+@keyframes bomb-pulsate {
+  0% {
+    transform: scale(1);
+    border-color: var(--accent);
+  }
+  100% {
+    transform: scale(1.05);
+    border-color: #f43f5e;
+    box-shadow: 0 -4px 20px #f43f5e;
+  }
+}
+
+@keyframes visor-scan {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+
+@keyframes spark-flicker {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.7;
+  }
+}
+
+/* Floating Scores (+10 / +25 / -15) */
+.floating-score {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 800;
+  pointer-events: none;
+  z-index: 10;
+  animation: float-up-fade 0.7s forwards cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+.floating-score.plus {
+  color: var(--green);
+  text-shadow: 0 0 8px rgba(0, 255, 102, 0.6);
+}
+
+.floating-score.golden {
+  color: var(--gold);
+  text-shadow: 0 0 10px var(--gold-glow);
+}
+
+.floating-score.minus {
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--accent-glow);
+}
+
+@keyframes float-up-fade {
+  0% {
+    transform: translate(-50%, 0) scale(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -20px) scale(1.1);
+  }
+  100% {
+    transform: translate(-50%, -60px) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* Hit Particles */
+.whac-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9;
+  animation: particle-explode 0.5s forwards ease-out;
+}
+
+@keyframes particle-explode {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Shake Animation on Hit Bomb */
+.shake {
+  animation: shake-grid 0.4s ease-in-out;
+}
+
+@keyframes shake-grid {
+  0%, 100% { transform: translate(0, 0); }
+  10%, 90% { transform: translate(-4px, 2px); }
+  20%, 80% { transform: translate(4px, -2px); }
+  30%, 70% { transform: translate(-6px, -2px); }
+  40%, 60% { transform: translate(6px, 2px); }
+  50% { transform: translate(-4px, -2px); }
+}
+
+/* Control Controls */
+.whac-btn {
+  background: linear-gradient(135deg, var(--primary) 0%, #7b2cbf 100%);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 2rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 15px rgba(157, 78, 223, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.whac-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(157, 78, 223, 0.5);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.whac-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.whac-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

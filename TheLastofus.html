@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>گیم لند</title>
+
+    <link rel="stylesheet" href="./style/headerStyle.css" />
+
+    <!-- استایل اختصاصی صفحه The Last of Us -->
+    <link rel="stylesheet" href="./style/TheLastofus.css">
+
+
+</head>
+
+<body>
+
+    <!-- ========== SITE HEADER START ========== -->
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+
+        <!-- لوگو -->
+        <a href="./index.html" class="logo">
+            <img src="images/Asset 4.png" class="hlogo" alt="گیم لند">
+        </a>
+
+        <!-- ناوبار دسکتاپ -->
+        <nav class="navbar">
+            <a href="./index.html">صفحه اصلی</a>
+            <a href="./accesories.html">محصولات</a>
+            <a href="./aboutus.html">درباره ما</a>
+            <a href="./contactus.html">ارتباط با ما</a>
+        </nav>
+
+        <!-- آیکون‌ها -->
+        <div class="iicon">
+
+            <!-- تاگل تم (دسکتاپ) -->
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم">
+                <svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="4.5"/>
+                    <line x1="12" y1="2" x2="12" y2="4"/>
+                    <line x1="12" y1="20" x2="12" y2="22"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="2" y1="12" x2="4" y2="12"/>
+                    <line x1="20" y1="12" x2="22" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <span class="toggle-ball"></span>
+                <svg class="moon" width="14" height="14" viewBox="0 0 24 24"
+                     fill="currentColor" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+
+            <div class="header-divider"></div>
+
+            <!-- جستجو -->
+            <button type="button" class="icon-btn" id="search-btn" aria-label="جستجو">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </button>
+
+            <!-- سبد خرید -->
+            <button type="button" class="icon-btn" id="cart-btn" aria-label="سبد خرید">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 01-8 0"/>
+                </svg>
+                <span id="cart-count">0</span>
+            </button>
+
+            <!-- کاربر -->
+            <button type="button" class="icon-btn" id="login-btn" aria-label="ورود">
+                <svg viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="2.2">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+            </button>
+
+            <!-- علاقه‌مندی -->
+            <button type="button" class="icon-btn" id="fav-btn" aria-label="علاقه‌مندی‌ها">
+                <svg viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.5">
+                    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                </svg>
+                <span id="fav-count">0</span>
+            </button>
+
+            <!-- همبرگر موبایل -->
+            <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="منو">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <!-- فرم جستجو -->
+        <form class="search-form" id="searchForm" onsubmit="return false">
+            <input type="search" placeholder="جستجو کنید..." aria-label="جستجو">
+            <button type="submit" class="search-submit">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </button>
+        </form>
+
+        <!-- باکس لاگین -->
+        <div class="login-form" id="loginBox">
+            <h3>ورود یا ثبت نام</h3>
+            <a href="./login.html" class="login-btn-link">ورود</a>
+            <a href="./register.html" class="login-btn-link">ثبت نام</a>
+        </div>
+
+    </header>
+
+    <div class="header-spacer"></div>
+
+    <!-- ========== سبد خرید کشویی ========== -->
+    <div id="cart-panel">
+        <div id="cart-header">
+            <h2>سبد خرید شما</h2>
+            <button id="close-cart">✕</button>
+        </div>
+        <div id="cart-items"></div>
+        <div id="cart-footer">
+            <div id="cart-total">مجموع: ۰ تومان</div>
+            <button id="view-cart">مشاهده سبد خرید</button>
+            <button id="checkout-btn">تسویه حساب</button>
+        </div>
+    </div>
+
+    <!-- ========== OVERLAY ========== -->
+    <div class="menu-overlay" id="menu-overlay"></div>
+
+    <!-- ========== SIDE MENU ========== -->
+    <nav class="side-menu" id="side-menu">
+        <div class="side-menu-top">
+            <button class="close-menu-btn" id="close-menu-btn">&times;</button>
+            <button type="button" class="theme-toggle-mobile" id="themeToggleMobile" aria-label="تغییر تم">
+                <svg class="sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="4.5"/>
+                    <line x1="12" y1="2" x2="12" y2="4"/>
+                    <line x1="12" y1="20" x2="12" y2="22"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="2" y1="12" x2="4" y2="12"/>
+                    <line x1="20" y1="12" x2="22" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <span class="toggle-ball"></span>
+                <svg class="moon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+        <a href="./index.html">صفحه اصلی</a>
+        <a href="./accesories.html">محصولات</a>
+        <a href="./aboutus.html">درباره ما</a>
+        <a href="./contactus.html">ارتباط با ما</a>
+    </nav>
+    <!-- ========== SITE HEADER END ========== -->
+
+    <!-- ========== محتوای اصلی صفحه The Last of Us ========== -->
+
+    <!-- الگوی پس‌زمینه (الهام گرفته از هاگ) -->
+    <div class="infected-pattern"></div>
+
+    <!-- پارتیکل‌های پس‌زمینه -->
+    <div class="particles" id="particles"></div>
+
+    <!-- علامت مصونیت (دستبند الی) -->
+    <div class="immunity-symbol">
+        <svg viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="45" stroke="#B76BD6" stroke-width="1.5" fill="none"/>
+            <path d="M50 10 L50 90 M10 50 L90 50" stroke="#B76BD6" stroke-width="1"/>
+            <circle cx="50" cy="50" r="12" fill="none" stroke="#B76BD6" stroke-width="1"/>
+            <path d="M35 35 L65 65 M65 35 L35 65" stroke="#B76BD6" stroke-width="0.8"/>
+        </svg>
+    </div>
+
+    <!-- نوار پیشرفت -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- هدر مقاله -->
+    <div class="article-header">
+        <img src="images/pic101.jpg" class="header-image" alt="The Last of Us Part II Remastered" onerror="this.src='https://placehold.co/1920x1080/674BD2/white?text=The+Last+of+Us+Part+II'">
+        <div class="header-overlay"></div>
+        <div class="header-glow"></div>
+        <div class="header-content">
+            <div class="article-title">
+                <span class="game-badge"><i class="fas fa-skull"></i>  برنده بیش از ۳۰۰ جایزه  <i class="fas fa-trophy"></i></span>
+                <h1>The Last of Us™<br>Part II Remastered</h1>
+                <p>انتقام پایانی ندارد... تجربه‌ای بی‌نظیر از آخرین ساخته‌ی استودیوی ناتی داگ</p>
+                <div class="article-meta">
+                    <span><i class="fas fa-calendar-alt"></i> انتشار: ۱۹ ژانویه ۲۰۲۴</span>
+                    <span><i class="fas fa-star"></i> امتیاز: ۹.۶/۱۰</span>
+                    <span><i class="fas fa-gamepad"></i> پلتفرم: PS5</span>
+                    <span><i class="fas fa-clock"></i> زمان بازی: ۲۵-۳۰ ساعت</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- محتوای اصلی -->
+    <div class="article-container">
+        <div class="intro-card">
+            <p>داستان The Last of Us Part II Remastered پنج سال پس از وقایع نسخه اول روایت می‌شود. الی و جول اکنون در جکسون، وایومینگ زندگی می‌کنند و سعی دارند زندگی آرامی داشته باشند. اما گذشته هرگز آنها را رها نمی‌کند...</p>
+            <p>این نسخه ریمستر شده با گرافیک بهبود یافته، حالت‌های جدید بازی و محتوای اضافی، بهترین راه برای تجربه این شاهکار احساسی است.</p>
+            <div class="quote">
+                <i class="fas fa-quote-right" style="color: #8B0000; margin-left: 12px;"></i> The Last of Us Part II یک شاهکار بی‌نظیر در تاریخ بازی‌های ویدیویی است. روایتی که تا سال‌ها پس از پایان بازی در ذهن شما باقی می‌ماند.
+                <div style="margin-top: 12px; font-size: 0.85rem; color: #8B0000;">— نقد IGN</div>
+            </div>
+        </div>
+
+        <!-- بخش امکانات ویژه -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="#B76BD6" stroke-width="1.5" fill="none"/>
+                        <path d="M12 2L12 12L17 17" stroke="#B76BD6" stroke-width="1.5"/>
+                        <circle cx="12" cy="12" r="2" fill="#B76BD6"/>
+                    </svg>
+                </div>
+                <h4>عملکرد ۴K</h4>
+                <p>تجربه بازی با کیفیت ۴K و نرخ فریم ۶۰ فریم در ثانیه</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="2" y="6" width="20" height="12" rx="2" stroke="#B76BD6" stroke-width="1.5" fill="none"/>
+                        <path d="M8 10H16" stroke="#B76BD6" stroke-width="1.5"/>
+                        <path d="M8 14H12" stroke="#B76BD6" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <h4>پشتیبانی DualSense</h4>
+                <p>قابلیت‌های پیشرفته کنترلر شامل بازخورد لمسی و مقاومت تطبیقی</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L15 9L22 9L16.5 14L18.5 21L12 17L5.5 21L7.5 14L2 9L9 9L12 2Z" stroke="#B76BD6" stroke-width="1.5" fill="none"/>
+                    </svg>
+                </div>
+                <h4>بارگذاری سریع</h4>
+                <p>تکنولوژی SSD پیشرفته برای بارگذاری آنی صحنه‌ها</p>
+            </div>
+
+        </div>
+
+        <!-- بخش بیشتر بخوانید -->
+        <div class="read-more-section">
+            <div class="section-title">
+                <i class="fas fa-info-circle"></i>
+                <span>جزئیات کامل The Last of Us Part II Remastered</span>
+            </div>
+            <div class="content-text" id="shortContent">
+                <p>🎮 نسخه کامل بازی The Last of Us™ Part II Remastered برای کنسول PS5®</p>
+                <p>📦 دسترسی به تمام محتوای قابل دانلود قبلی</p>
+                <p>🎯 حالت جدید "No Return" - یک تجربه ریمیکس شده از نبردها</p>
+            </div>
+
+            <div id="fullContent" class="full-content">
+                <div class="content-text">
+                    <h3>🎯 گرافیک و عملکرد نسل جدید</h3>
+                    <p>نسخه Remastered بازی The Last of Us Part II با بهبودهای چشمگیر گرافیکی و عملکردی برای PS5 عرضه شده است. بازیکنان می‌توانند تجربه بازی را در دو حالت مختلف انتخاب کنند:</p>
+                    <ul class="feature-list">
+                        <li><strong>حالت وفاداری (Fidelity):</strong> رزولوشن 4K بومی با نرخ فریم ۳۰ فریم در ثانیه</li>
+                        <li><strong>حالت عملکرد (Performance):</strong> رزولوشن 1440p با ارتقاء به 4K و نرخ فریم ۶۰ فریم در ثانیه</li>
+                        <li><strong>حالت متغیر (VRR):</strong> برای نمایشگرهای سازگار، نرخ فریم تا ۱۲۰ فریم در ثانیه</li>
+                        <li><strong>تکسچرهای با کیفیت بالا:</strong> جزئیات بیشتر در محیط، چهره شخصیت‌ها و بافت‌ها</li>
+                    </ul>
+
+                    <h3>🎮 قابلیت‌های انحصاری کنترلر DualSense</h3>
+                    <p>کنترلر DualSense تجربه بازی را به سطح جدیدی می‌برد. هر اسلحه حس متفاوتی در ماشه‌ها ایجاد می‌کند و بازخورد لمسی به شما اجازه می‌دهد ضربان قلب الی را در لحظات حساس احساس کنید.</p>
+                    <ul class="feature-list">
+                        <li><strong>بازخورد لمسی پیشرفته:</strong> احساس هر قدم، هر ضربه و هر تیراندازی</li>
+                        <li><strong>مقاومت تطبیقی:</strong> تفاوت در کشیدن ماشه اسلحه‌های مختلف (کمان، تفنگ، شاتگان)</li>
+                        <li><strong>نورپویایی LED:</strong> تغییر رنگ متناسب با وضعیت سلامتی و محیط</li>
+                        <li><strong>بلندگوی داخلی:</strong> افکت‌های صوتی محیطی مانند صدای باران و قدم‌ها</li>
+                    </ul>
+
+                    <h3>🎭 حالت جدید No Return</h3>
+                    <p>حالت "No Return" یک تجریه ریمیکس شده از نبردهای بازی است. در این حالت باید در برابر امواج مختلف دشمنان دوام بیاورید و با پیشرفت در آن، شخصیت‌های جدید و جوایز مختلف را باز کنید. بیش از ۱۰ شخصیت قابل بازی از جمله الی، ابی، جوئل، تامی،
+                        دینا و جسی در این حالت حضور دارند.</p>
+
+                    <ul class="feature-list">
+                        <li><strong>بیش از ۱۰ شخصیت قابل بازی:</strong> هر کدام با استایل مبارزه منحصر به فرد</li>
+                        <li><strong>۶ نوع چالش مختلف:</strong> از نبردهای معمولی تا مسابقات سخت Boss Fight</li>
+                        <li><strong>سیستم ارتقاء پیشرفته:</strong> باز کردن قفل مهارت‌ها و تجهیزات جدید</li>
+                        <li><strong>چالش‌های روزانه و هفتگی:</strong> جوایز انحصاری برای بهترین بازیکنان</li>
+                    </ul>
+
+                    <h3>🎨 محتوای اضافی و Lost Levels</h3>
+                    <p>در این نسخه به بخش‌های حذف شده از نسخه اصلی (Lost Levels) دسترسی دارید که شامل سه سطح ناتمام از بازی اصلی می‌شود. این سطوح همراه با کامنتاری صوتی توسعه‌دهندگان ارائه می‌شوند.</p>
+
+                    <div class="quote">
+                        <i class="fas fa-quote-right" style="color: #8B0000; margin-left: 12px;"></i> The Last of Us Part II داستانی است درباره نفرت، عشق و بخشش. اثری که تا سال‌ها پس از پایان، در قلب شما باقی می‌ماند.
+                        <div style="margin-top: 12px; font-size: 0.85rem;">— GameSpot</div>
+                    </div>
+
+                    <h3>🎧 صداگذاری و موسیقی متن</h3>
+                    <p>آهنگسازی این اثر توسط گوستاوو سانتائولایا (Gustavo Santaolalla) انجام شده است. موسیقی متن بازی با الهام از گیتار آرژانتینی، حس تنهایی و غم دنیای پساآخرالزمانی را به زیبایی منتقل می‌کند. صداگذاری شخصیت‌ها توسط اشلی جانسون (الی) و لورا
+                        بیلی (ابی) انجام شده است.</p>
+
+                    <h3>📊 آمار و ارقام شگفت‌انگیز</h3>
+                    <ul class="feature-list">
+                        <li>بیش از ۱۰ میلیون نسخه فروش در هفته اول انتشار</li>
+                        <li>برنده بیش از ۳۰۰ جایزه از جمله ۶ جایزه معتبر Game Awards</li>
+                        <li>میانگین امتیاز ۹.۶ از ۱۰ در متاکریتیک</li>
+                        <li>بیش از ۵۰ ساعت محتوای گیم‌پلی</li>
+                        <li>۳ بخش حذف شده Lost Levels در نسخه Remastered</li>
+                        <li>پشتیبانی کامل از حالت VRR و ۱۲۰Hz</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button class="read-more-btn" id="readMoreBtn">
+                <span id="btnText">بیشتر بخوانید</span>
+                <i class="fas fa-chevron-down" id="btnIcon"></i>
+            </button>
+        </div>
+
+        <!-- گالری تصاویر -->
+        <div class="gallery-section">
+            <div class="section-title">
+                <i class="fas fa-images"></i>
+                <span>گالری تصاویر The Last of Us Part II Remastered</span>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/pic103.jpg" alt="Ellie" onerror="this.src='https://placehold.co/400x250/674BD2/white?text=Ellie'">
+                    <div class="gallery-overlay">الی - قهرمان داستان</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/pic105.jpg" alt="Gameplay" onerror="this.src='https://placehold.co/400x250/674BD2/white?text=Gameplay'">
+                    <div class="gallery-overlay">گیم‌پلی هیجان‌انگیز</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/pic104.jpg" alt="Abbey" onerror="this.src='https://placehold.co/400x250/674BD2/white?text=Abbey'">
+                    <div class="gallery-overlay">ابی - شخصیت دوم بازی</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-to-top" id="backToTop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor"/>
+        </svg>
+    </div>
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="row">
+            <div class="col">
+                <img src="images/logo6.png" class="flogo" alt="Game Shop Logo">
+                <p>فروشگاه بازی ارائه‌دهنده انواع کنسول‌های بازی، بازی‌های PS4 و PS5 و سایر لوازم جانبی</p>
+            </div>
+            <div class="col">
+                <h3>دسترسی سریع</h3>
+                <ul>
+                    <li><a href="./wishlist.html">لیست علاقه‌مندی‌ها</a></li>
+                    <li><a href="./accesories.html">لوازم جانبی</a></li>
+                    <li><a href="./aboutus.html">درباره ما</a></li>
+                    <li><a href="./contactus.html">تماس با ما</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>اطلاعات تماس</h3>
+                <ul>
+                    <li><a href="tel:22161112">22161112</a></li>
+                    <li><a href="#">08:00 - 21:00</a></li>
+                    <li><a href="#"> تهران، خیابان ولیعصر</a></li>
+                    <li><a href="mailto:GameShop@gmail.com"> GameShop@gmail.com</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>با ما در ارتباط باشید</h3>
+                <div class="footer-fav-wrap">
+                    <button type="button" class="icon-btn fav-btn"><img src="images/1.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/2.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/3.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/4.png" alt="icon" class="icon-img heart-icon"></button>
+                </div>
+                <form action="" method="post">
+                    <input type="email" placeholder="ایمیل خود را وارد کنید" required>
+                    <button type="submit">→</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/header&footer.js"></script>
+    <script>
+        // ========== اسکریپت‌های اختصاصی صفحه The Last of Us ==========
+
+        // پارتیکل‌های پس‌زمینه
+        function createParticles() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+            for (let i = 0; i < 80; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 70 + 15;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 18 + 10 + 's';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // بیشتر بخوانید
+        const readMoreBtn = document.getElementById("readMoreBtn");
+        const fullContent = document.getElementById("fullContent");
+        const btnText = document.getElementById("btnText");
+        const btnIcon = document.getElementById("btnIcon");
+
+        if (readMoreBtn) {
+            readMoreBtn.onclick = () => {
+                const isOpen = fullContent.classList.contains("show");
+                if (isOpen) {
+                    fullContent.classList.remove("show");
+                    btnText.textContent = "بیشتر بخوانید";
+                    btnIcon.classList.remove("fa-chevron-up");
+                    btnIcon.classList.add("fa-chevron-down");
+                } else {
+                    fullContent.classList.add("show");
+                    btnText.textContent = "بستن";
+                    btnIcon.classList.remove("fa-chevron-down");
+                    btnIcon.classList.add("fa-chevron-up");
+                }
+            };
+        }
+
+        // نوار پیشرفت اسکرول
+        window.addEventListener("scroll", () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            const progressBar = document.getElementById("progressBar");
+            if (progressBar) progressBar.style.width = scrolled + "%";
+        });
+
+        // دکمه بازگشت به بالا
+        const backToTop = document.getElementById("backToTop");
+        if (backToTop) {
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 300) {
+                    backToTop.classList.add("show");
+                } else {
+                    backToTop.classList.remove("show");
+                }
+            });
+            backToTop.onclick = () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            };
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>گیم لند</title>
+
+    <link rel="stylesheet" href="./style/headerStyle.css" />
+    <link rel="stylesheet" href="./style/NBA.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ========== SITE HEADER START ========== -->
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+
+        <!-- لوگو -->
+        <a href="./index.html" class="logo">
+            <img src="images/Asset 4.png" class="hlogo" alt="گیم لند">
+        </a>
+
+        <!-- ناوبار دسکتاپ -->
+        <nav class="navbar">
+            <a href="./index.html">صفحه اصلی</a>
+            <a href="./accesories.html">محصولات</a>
+            <a href="./aboutus.html">درباره ما</a>
+            <a href="./contactus.html">ارتباط با ما</a>
+        </nav>
+
+        <!-- آیکون‌ها -->
+        <div class="iicon">
+
+            <!-- تاگل تم (دسکتاپ) -->
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم">
+                <svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="4.5"/>
+                    <line x1="12" y1="2" x2="12" y2="4"/>
+                    <line x1="12" y1="20" x2="12" y2="22"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="2" y1="12" x2="4" y2="12"/>
+                    <line x1="20" y1="12" x2="22" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <span class="toggle-ball"></span>
+                <svg class="moon" width="14" height="14" viewBox="0 0 24 24"
+                     fill="currentColor" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+
+            <div class="header-divider"></div>
+
+            <!-- جستجو -->
+            <button type="button" class="icon-btn" id="search-btn" aria-label="جستجو">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </button>
+
+            <!-- سبد خرید -->
+            <button type="button" class="icon-btn" id="cart-btn" aria-label="سبد خرید">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 01-8 0"/>
+                </svg>
+                <span id="cart-count">0</span>
+            </button>
+
+            <!-- کاربر -->
+            <button type="button" class="icon-btn" id="login-btn" aria-label="ورود">
+                <svg viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="2.2">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+            </button>
+
+            <!-- علاقه‌مندی -->
+            <button type="button" class="icon-btn" id="fav-btn" aria-label="علاقه‌مندی‌ها">
+                <svg viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.5">
+                    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                </svg>
+                <span id="fav-count">0</span>
+            </button>
+
+            <!-- همبرگر موبایل -->
+            <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="منو">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <!-- فرم جستجو -->
+        <form class="search-form" id="searchForm" onsubmit="return false">
+            <input type="search" placeholder="جستجو کنید..." aria-label="جستجو">
+            <button type="submit" class="search-submit">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </button>
+        </form>
+
+        <!-- باکس لاگین -->
+        <div class="login-form" id="loginBox">
+            <h3>ورود یا ثبت نام</h3>
+            <a href="./login.html" class="login-btn-link">ورود</a>
+            <a href="./register.html" class="login-btn-link">ثبت نام</a>
+        </div>
+
+    </header>
+
+    <div class="header-spacer"></div>
+
+    <!-- ========== سبد خرید کشویی ========== -->
+    <div id="cart-panel">
+        <div id="cart-header">
+            <h2>سبد خرید شما</h2>
+            <button id="close-cart">✕</button>
+        </div>
+        <div id="cart-items"></div>
+        <div id="cart-footer">
+            <div id="cart-total">مجموع: ۰ تومان</div>
+            <button id="view-cart">مشاهده سبد خرید</button>
+            <button id="checkout-btn">تسویه حساب</button>
+        </div>
+    </div>
+
+    <!-- ========== OVERLAY ========== -->
+    <div class="menu-overlay" id="menu-overlay"></div>
+
+    <!-- ========== SIDE MENU ========== -->
+    <nav class="side-menu" id="side-menu">
+        <div class="side-menu-top">
+            <button class="close-menu-btn" id="close-menu-btn">&times;</button>
+            <button type="button" class="theme-toggle-mobile" id="themeToggleMobile" aria-label="تغییر تم">
+                <svg class="sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="4.5"/>
+                    <line x1="12" y1="2" x2="12" y2="4"/>
+                    <line x1="12" y1="20" x2="12" y2="22"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="2" y1="12" x2="4" y2="12"/>
+                    <line x1="20" y1="12" x2="22" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <span class="toggle-ball"></span>
+                <svg class="moon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+        <a href="./index.html">صفحه اصلی</a>
+        <a href="./accesories.html">محصولات</a>
+        <a href="./aboutus.html">درباره ما</a>
+        <a href="./contactus.html">ارتباط با ما</a>
+    </nav>
+    <!-- ========== SITE HEADER END ========== -->
+    <!-- ========== محتوای اصلی صفحه NBA 2K25 ========== -->
+
+    <!-- الگوی پس‌زمینه بسکتبال -->
+    <div class="basketball-pattern"></div>
+
+    <!-- پارتیکل‌های پس‌زمینه -->
+    <div class="particles" id="particles"></div>
+
+    <!-- توپ بسکتبال شناور -->
+    <div class="floating-ball">
+        <svg viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="48" stroke="#B76BD6" stroke-width="1.5" fill="none"/>
+            <path d="M50 2 L50 98 M2 50 L98 50" stroke="#B76BD6" stroke-width="1"/>
+            <path d="M20 20 L80 80 M80 20 L20 80" stroke="#B76BD6" stroke-width="1"/>
+            <circle cx="50" cy="50" r="5" fill="#B76BD6" fill-opacity="0.5"/>
+        </svg>
+    </div>
+
+    <!-- نوار پیشرفت -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- هدر مقاله -->
+    <div class="article-header">
+        <img src="images/pic15.jpg" class="header-image" alt="NBA 2K25" onerror="this.src='https://placehold.co/1920x1080/674BD2/white?text=NBA+2K25'">
+        <div class="header-overlay"></div>
+        <div class="header-glow"></div>
+        <div class="header-content">
+            <div class="article-title">
+                <span class="game-badge"><i class="fas fa-trophy"></i>  NBA 2K25  <i class="fas fa-basketball-ball"></i></span>
+                <h1>NBA 2K25<br>سلطنت جدید بسکتبال</h1>
+                <p>تجربه‌ای واقع‌گرایانه از نسل جدید بسکتبال با گرافیک خیره‌کننده و گیم‌پلی روان</p>
+                <div class="article-meta">
+                    <span><i class="fas fa-calendar-alt"></i> انتشار: ۶ سپتامبر ۲۰۲۴</span>
+                    <span><i class="fas fa-star"></i> امتیاز: ۹.۲/۱۰</span>
+                    <span><i class="fas fa-gamepad"></i> پلتفرم: PS5, Xbox, PC</span>
+                    <span><i class="fas fa-users"></i> بیش از ۱۰ میلیون بازیکن</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- محتوای اصلی -->
+    <div class="article-container">
+        <div class="intro-card">
+            <p>NBA 2K25 بالاخره منتشر شد و بار دیگر ثابت کرد که پادشاه بازی‌های بسکتبال است. این نسخه با بهبودهای چشمگیر در گیم‌پلی، گرافیک فوق‌العاده واقع‌گرایانه و اضافه شدن قابلیت‌های جدید، تجربه‌ای بی‌نظیر را برای علاقه‌مندان به بسکتبال به ارمغان آورده
+                است.
+            </p>
+            <p>در این مقاله به بررسی کامل ویژگی‌های جدید، تغییرات گیم‌پلی، حالت‌های مختلف بازی و هر آنچه باید درباره NBA 2K25 بدانید می‌پردازیم.</p>
+            <div class="quote">
+                <i class="fas fa-quote-right" style="color: #B76BD6; margin-left: 12px;"></i> NBA 2K25 بهترین نسخه از این سری تا به امروز است! گرافیک واقع‌گرایانه و فیزیک پیشرفته توپ، تجربه‌ای فراموش‌نشدنی خلق کرده.
+                <div style="margin-top: 12px; font-size: 0.85rem; color: #B76BD6;">— نقد IGN</div>
+            </div>
+        </div>
+
+        <!-- بخش امکانات ویژه -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="#B76BD6" stroke-width="1.5" fill="none"/>
+                        <path d="M12 2L12 12L17 17" stroke="#B76BD6" stroke-width="1.5"/>
+                        <circle cx="12" cy="12" r="2" fill="#B76BD6"/>
+                    </svg>
+                </div>
+                <h4>گرافیک نسل جدید</h4>
+                <p>بازسازی کامل چهره بازیکنان با تکنولوژی اسکن پیشرفته و جزئیات بین‌نظیر</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="2" y="6" width="20" height="12" rx="2" stroke="#B76BD6" stroke-width="1.5" fill="none"/>
+                        <path d="M8 10H16" stroke="#B76BD6" stroke-width="1.5"/>
+                        <path d="M8 14H12" stroke="#B76BD6" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <h4>فیزیک پیشرفته</h4>
+                <p>سیستم جدید فیزیک توپ و برخورد بازیکنان با موتور پیشرفته ProPLAY</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L15 9L22 9L16.5 14L18.5 21L12 17L5.5 21L7.5 14L2 9L9 9L12 2Z" stroke="#B76BD6" stroke-width="1.5" fill="none"/>
+                    </svg>
+                </div>
+                <h4>حالت CITY جدید</h4>
+                <p>شهر بسکتبال با مأموریت‌های متنوع، زمین‌های جدید و رقابت‌های آنلاین</p>
+            </div>
+
+        </div>
+
+        <!-- بخش بیشتر بخوانید -->
+        <div class="read-more-section">
+            <div class="section-title">
+                <i class="fas fa-info-circle"></i>
+                <span>جزئیات کامل NBA 2K25</span>
+            </div>
+            <div class="content-text" id="shortContent">
+                <p>🏀 NBA 2K25 با بهبودهای اساسی در گیم‌پلی و گرافیک منتشر شد!</p>
+                <p>🎮 اضافه شدن حالت جدید "The Greatest Era" با حضور اسطوره‌های بسکتبال</p>
+                <p>🔧 سیستم جدید کنترل و حرکات پیشرفته با بیش از ۱۰۰۰ انیمیشن جدید</p>
+            </div>
+
+            <div id="fullContent" class="full-content">
+                <div class="content-text">
+                    <h3>🏀 گرافیک و انیمیشن‌های نسل جدید</h3>
+                    <p>NBA 2K25 از موتور گرافیکی پیشرفته‌ای بهره می‌برد که جزئیات بی‌نظیری را به نمایش می‌گذارد. چهره بازیکنان با دقت بالایی شبیه‌سازی شده و حرکات آنها با استفاده از تکنولوژی پیشرفته موشن کپچر ضبط شده است. عرق کردن بازیکنان، جزئیات تاتوها
+                        و حتی پارچه لباس‌ها با کیفیت 4K نمایش داده می‌شوند.</p>
+
+                    <h3>🎮 سیستم گیم‌پلی پیشرفته</h3>
+                    <p>در NBA 2K25، سیستم کنترل کاملاً بازطراحی شده است. حرکات دریبلینگ روان‌تر و واقعی‌تر شده و شوت زدن نیاز به تایمینگ دقیق‌تری دارد. هوش مصنوعی مدافعان بهبود یافته و حالا تصمیمات هوشمندانه‌تری در زمین می‌گیرند.</p>
+                    <ul class="feature-list">
+                        <li><strong>سیستم جدید دریبلینگ:</strong> افزودن بیش از ۲۰۰ موشن دریبل جدید با قابلیت ترکیب حرکات</li>
+                        <li><strong>فیزیک واقع‌گرایانه برخوردها:</strong> سیستم جدید برخورد فیزیکی بازیکنان درون زمین</li>
+                        <li><strong>هوش مصنوعی پیشرفته:</strong> هوش مصنوعی جدید با قابلیت یادگیری از تاکتیک‌های شما</li>
+                        <li><strong>انیمیشن‌های شوت منحصر به فرد:</strong> بیش از ۱۵۰ نوع انیمیشن شوت مخصوص هر بازیکن</li>
+                    </ul>
+
+                    <h3>🌟 حالت The Greatest Era</h3>
+                    <p>یکی از جذاب‌ترین اضافات NBA 2K25، حالت "The Greatest Era" است. در این حالت می‌توانید در میان ۵ دوره طلایی بسکتبال سفر کنید و با اسطوره‌هایی مثل مایکل جردن، لری برد، مجیک جانسون، کوبی برایانت و لبران جیمز هم‌دسته شوید.</p>
+
+                    <ul class="feature-list">
+                        <li><strong>دوره ۸۰s:</strong> عصر طلایی لری برد و مجیک جانسون با نمایش لس‌آنجکرز و بوستون</li>
+                        <li><strong>دوره ۹۰s:</strong> سلطه شیکاگو بولز و مایکل جردن افسانه‌ای</li>
+                        <li><strong>دوره ۲۰۰۰s:</strong> دوران کوبی برایانت و تیم لس‌آنجلس لیکرز</li>
+                        <li><strong>دوره ۲۰۱۰s:</strong> عصر لبران جیمز و تیم‌های قدرتمند میامی و کلیولند</li>
+                        <li><strong>دوره ۲۰۲۰s:</strong> نسل جدید استارها از جمله یانیس، استفن کری و لوکا</li>
+                    </ul>
+
+                    <h3>🏙️ حالت The CITY</h3>
+                    <p>شهر بسکتبال در NBA 2K25 بزرگتر و پرجنب‌وجوش‌تر از همیشه است. مأموریت‌های متنوع، زمین‌های مسابقه جدید، فروشگاه‌های اختصاصی و رویدادهای زنده هر هفته در این شهر برگزار می‌شود. می‌توانید با بازیکنان دیگر از سراسر جهان مسابقه دهید و شهرت
+                        خود را افزایش دهید.</p>
+
+                    <div class="quote">
+                        <i class="fas fa-quote-right" style="color: #B76BD6; margin-left: 12px;"></i> NBA 2K25 انقلابی در بازی‌های ورزشی ایجاد کرده است. هیچ بازی بسکتبالی به این سطح از واقع‌گرایی نرسیده بود.
+                        <div style="margin-top: 12px; font-size: 0.85rem;">— GameSpot</div>
+                    </div>
+
+                    <h3>🃏 MyTEAM انقلابی</h3>
+                    <p>حالت MyTEAM در NBA 2K25 با سیستم جدید کارت‌ها و چالش‌های روزانه به سطح بالاتری رفته است. می‌توانید تیم رویایی خود را از بین ستاره‌های حال و گذشته بسازید و در مسابقات آنلاین شرکت کنید. رویدادهای زنده ویژه هر هفته با جوایز نایاب برگزار
+                        می‌شوند.
+                    </p>
+
+                    <h3>📊 ویژگی‌های برجسته دیگر</h3>
+                    <ul class="feature-list">
+                        <li>حالت MyCAREER با داستانی عمیق و تصمیم‌های سرنوشت‌ساز</li>
+                        <li>حالت MyGM و MyLEAGUE با کنترل کامل روی تیم و لیگ</li>
+                        <li>The W: تجربه کامل بسکتبال زنان با حضور ستاره‌های WNBA</li>
+                        <li>مسابقات آنلاین با سیستم رتبه‌بندی پیشرفته</li>
+                        <li>پشتیبانی کامل از کراس‌پلتفرم بین PS5، Xbox Series X و PC</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button class="read-more-btn" id="readMoreBtn">
+                <span id="btnText">بیشتر بخوانید</span>
+                <i class="fas fa-chevron-down" id="btnIcon"></i>
+            </button>
+        </div>
+
+        <!-- گالری تصاویر -->
+        <div class="gallery-section">
+            <div class="section-title">
+                <i class="fas fa-images"></i>
+                <span>گالری تصاویر NBA 2K25</span>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/pic11.jpg" alt="The City">
+                    <div class="gallery-overlay">حالت The CITY</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/pic12.jpg" alt="Legends">
+                    <div class="gallery-overlay">حالت Greatest Era</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/pic13.jpg" alt="MyTEAM">
+                    <div class="gallery-overlay">حالت MyTEAM</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-to-top" id="backToTop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor"/>
+        </svg>
+    </div>
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="row">
+            <div class="col">
+                <img src="images/logo6.png" class="flogo" alt="Game Shop Logo">
+                <p>فروشگاه بازی ارائه‌دهنده انواع کنسول‌های بازی، بازی‌های PS4 و PS5 و سایر لوازم جانبی</p>
+            </div>
+            <div class="col">
+                <h3>دسترسی سریع</h3>
+                <ul>
+                    <li><a href="./wishlist.html">لیست علاقه‌مندی‌ها</a></li>
+                    <li><a href="./accesories.html">لوازم جانبی</a></li>
+                    <li><a href="./aboutus.html">درباره ما</a></li>
+                    <li><a href="./contactus.html">تماس با ما</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>اطلاعات تماس</h3>
+                <ul>
+                    <li><a href="tel:22161112">22161112</a></li>
+                    <li><a href="#">08:00 - 21:00</a></li>
+                    <li><a href="#"> تهران، خیابان ولیعصر</a></li>
+                    <li><a href="mailto:GameShop@gmail.com"> GameShop@gmail.com</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>با ما در ارتباط باشید</h3>
+                <div class="footer-fav-wrap">
+                    <button type="button" class="icon-btn fav-btn"><img src="images/1.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/2.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/3.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/4.png" alt="icon" class="icon-img heart-icon"></button>
+                </div>
+                <form action="" method="post">
+                    <input type="email" placeholder="ایمیل خود را وارد کنید" required>
+                    <button type="submit">→</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/header&footer.js"></script>
+    <script>
+        // ========== اسکریپت‌های اختصاصی صفحه NBA 2K25 ==========
+
+        // پارتیکل‌های پس‌زمینه
+        function createParticles() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+            for (let i = 0; i < 70; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 90 + 20;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 18 + 12 + 's';
+                particle.style.animationDelay = Math.random() * 18 + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // بیشتر بخوانید
+        const readMoreBtn = document.getElementById("readMoreBtn");
+        const fullContent = document.getElementById("fullContent");
+        const btnText = document.getElementById("btnText");
+        const btnIcon = document.getElementById("btnIcon");
+
+        if (readMoreBtn) {
+            readMoreBtn.onclick = () => {
+                const isOpen = fullContent.classList.contains("show");
+                if (isOpen) {
+                    fullContent.classList.remove("show");
+                    btnText.textContent = "بیشتر بخوانید";
+                    btnIcon.classList.remove("fa-chevron-up");
+                    btnIcon.classList.add("fa-chevron-down");
+                } else {
+                    fullContent.classList.add("show");
+                    btnText.textContent = "بستن";
+                    btnIcon.classList.remove("fa-chevron-down");
+                    btnIcon.classList.add("fa-chevron-up");
+                }
+            };
+        }
+
+        // نوار پیشرفت اسکرول
+        window.addEventListener("scroll", () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            const progressBar = document.getElementById("progressBar");
+            if (progressBar) progressBar.style.width = scrolled + "%";
+        });
+
+        // دکمه بازگشت به بالا
+        const backToTop = document.getElementById("backToTop");
+        if (backToTop) {
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 300) {
+                    backToTop.classList.add("show");
+                } else {
+                    backToTop.classList.remove("show");
+                }
+            });
+            backToTop.onclick = () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            };
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>داشبورد حرفه‌ای | گیمینگ زون</title>
+    <link rel="stylesheet" href="./style/headerStyle.css" />
+    <link rel="stylesheet" href="./style/account.css">
+    <style>
+        #cart-count,
+        #fav-count {
+            font-variant-numeric: persian;
+        }
+        
+        .icon-img {
+            width: 24px;
+            height: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+        <a href="./index.html" class="logo">
+            <img src="images/Asset 4.png" class="hlogo" alt="Logo">
+        </a>
+        <nav class="navbar">
+            <a href="./index.html">صفحه اصلی</a>
+            <a href="./accesories.html">محصولات</a>
+            <a href="./aboutus.html">درباره ما</a>
+            <a href="./contactus.html">ارتباط با ما</a>
+        </nav>
+        <div class="iicon">
+            <button type="button" class="fas icon-btn" id="search-btn">
+                <img src="images/search.png" alt="Search" class="icon-img">
+            </button>
+            <div class="cart-wrap">
+                <button type="button" class="icon-btn cart-btn" id="cart-btn">
+                    <img src="images/cart.png" alt="Cart" class="icon-img cart-icon">
+                    <span id="cart-count">0</span>
+                </button>
+            </div>
+            <button type="button" class="icon-btn" id="login-btn">
+                <img src="images/user.png" alt="User" class="icon-img">
+            </button>
+            <div class="fav-wrap">
+                <button type="button" class="icon-btn fav-btn" id="fav-btn">
+                    <img src="images/heart.png" alt="Favorite" class="icon-img heart-icon">
+                    <span id="fav-count">0</span>
+                </button>
+            </div>
+        </div>
+        <form action="" class="search-form" id="searchForm">
+            <input type="search" id="search-box" placeholder="جستجو کنید..." />
+            <button type="submit" class="search-submit">🔍</button>
+        </form>
+        <div class="login-form" id="loginBox">
+            <h3 style="color: #ffff; font-size: 15px; margin-bottom: 10px;">ورود یا ثبت نام</h3>
+            <a href="./login.html" class="MyButton1">ورود</a>
+            <a href="./register.html" class="MyButton1">ثبت نام</a>
+        </div>
+        <button type="button" class="hamburger-btn" id="hamburger-btn">
+            <img src="images/menu.png" alt="Menu">
+        </button>
+    </header>
+
+    <div class="header-spacer"></div>
+
+    <!-- ========== محتوای اصلی ========== -->
+    <div class="theme-toggle" id="themeToggle">🌙</div>
+
+    <div class="container">
+        <div class="profile-header">
+            <div class="profile-info">
+                <div class="profile-avatar" id="userAvatar">
+                    <span id="avatarText"></span>
+                    <div class="avatar-overlay">تغییر عکس</div>
+                    <input type="file" id="avatarUpload" accept="image/*" style="display: none">
+                </div>
+                <div class="profile-details">
+                    <h2 id="userName"></h2>
+                    <p id="userEmail"></p>
+                    <p class="member-since" id="memberSince"></p>
+                </div>
+                <button class="logout-btn" id="logoutBtn">خروج</button>
+            </div>
+
+
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="orderCount">0</div>
+                <div class="stat-label">سفارشات</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="wishlistCount">0</div>
+                <div class="stat-label">علاقه‌مندی</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="cartItemCount">0</div>
+                <div class="stat-label">سبد خرید</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalSpent">0</div>
+                <div class="stat-label">کل خرید</div>
+            </div>
+        </div>
+
+        <!-- تب‌ها -->
+        <div class="tabs">
+
+            <button class="tab-btn" data-tab="settings">
+        <i class="fa-solid fa-gear"></i>
+        تنظیمات
+    </button>
+
+            <button class="tab-btn" data-tab="gaming">
+        <i class="fa-solid fa-gamepad"></i>
+        امتیاز بازی
+    </button>
+
+            <button class="tab-btn" data-tab="addresses">
+        <i class="fa-solid fa-location-dot"></i>
+        آدرس‌ها
+    </button>
+
+            <button class="tab-btn active" data-tab="wishlist">
+        <i class="fa-solid fa-heart"></i>
+        علاقه‌مندی
+    </button>
+
+            <button class="tab-btn" data-tab="cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+        سبد خرید
+    </button>
+
+            <button class="tab-btn" data-tab="contact">
+        <i class="fa-solid fa-headset"></i>
+        تماس با ما
+    </button>
+
+        </div>
+
+        <!-- GAMING TAB -->
+        <div class="tab-content" id="gamingTab">
+            <!-- خلاصه امتیاز -->
+            <div id="gaming-summary" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px"></div>
+
+            <!-- پیشرفت رتبه -->
+            <div style="background:var(--card-bg,#1a1a2e);border-radius:16px;padding:20px;margin-bottom:16px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                    <h4 style="margin:0;font-size:15px">🏆 رتبه فعلی</h4>
+                    <span id="gm-rank" style="color:#a78bfa;font-weight:700"></span>
+                </div>
+                <div style="background:rgba(255,255,255,0.07);border-radius:8px;height:10px;overflow:hidden">
+                    <div id="gm-xp-fill" style="height:100%;background:linear-gradient(90deg,#7c3aed,#a78bfa);border-radius:8px;transition:width .5s"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px;opacity:.7">
+                    <span id="gm-xp-text"></span>
+                    <span id="gm-next-rank"></span>
+                </div>
+            </div>
+
+            <!-- دستاوردها -->
+            <div style="background:var(--card-bg,#1a1a2e);border-radius:16px;padding:20px;margin-bottom:16px">
+                <h4 style="margin:0 0 14px;font-size:15px">🎖️ دستاوردها</h4>
+                <div id="gm-achievements" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px"></div>
+            </div>
+
+            <!-- چالش‌های روزانه -->
+            <div style="background:var(--card-bg,#1a1a2e);border-radius:16px;padding:20px;margin-bottom:16px">
+                <h4 style="margin:0 0 14px;font-size:15px">📋 چالش‌های روزانه</h4>
+                <div id="gm-daily" style="display:flex;flex-direction:column;gap:12px"></div>
+            </div>
+
+            <!-- رکوردها -->
+            <div style="background:var(--card-bg,#1a1a2e);border-radius:16px;padding:20px;margin-bottom:16px">
+                <h4 style="margin:0 0 14px;font-size:15px">📊 رکوردهای بازی</h4>
+                <div id="gm-records" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"></div>
+            </div>
+
+            <!-- کوپون‌های تخفیف -->
+            <div style="background:var(--card-bg,#1a1a2e);border-radius:16px;padding:20px">
+                <h4 style="margin:0 0 14px;font-size:15px">🎁 کدهای تخفیف بازی</h4>
+                <div id="gm-coupons" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px"></div>
+            </div>
+        </div>
+
+        <!-- CONTACT TAB -->
+        <div class="tab-content" id="contactTab">
+            <div class="messages-card">
+                <h3 class="section-title">پیام‌های ارسالی شما</h3>
+                <div class="messages-list" id="messagesList"></div>
+            </div>
+        </div>
+
+
+        <div class="tab-content" id="settingsTab">
+            <div class="settings-card">
+                <h3 class="section-title">ویرایش اطلاعات شخصی</h3>
+                <div class="settings-form">
+                    <div class="form-group">
+                        <label>نام و نام خانوادگی</label>
+                        <input type="text" id="editName" placeholder="نام خود را وارد کنید">
+                    </div>
+                    <div class="form-group">
+                        <label>ایمیل</label>
+                        <input type="email" id="editEmail" placeholder="ایمیل خود را وارد کنید">
+                    </div>
+                    <div class="form-group">
+                        <label>رمز عبور جدید</label>
+                        <input type="password" id="editPassword" placeholder="رمز عبور جدید">
+                    </div>
+                    <div class="form-group">
+                        <label>تکرار رمز عبور</label>
+                        <input type="password" id="editConfirmPassword" placeholder="تکرار رمز عبور">
+                    </div>
+                </div>
+                <button class="save-btn" id="saveSettingsBtn">ذخیره تغییرات</button>
+            </div>
+        </div>
+
+
+        <div class="tab-content" id="addressesTab">
+            <div class="addresses-card">
+                <h3 class="section-title">آدرس‌های من</h3>
+                <div class="addresses-grid" id="addressesList"></div>
+                <button class="save-btn" id="showAddAddressBtn" style="margin-top: 20px;">+ افزودن آدرس جدید</button>
+            </div>
+        </div>
+
+        <div class="tab-content" id="ordersTab">
+            <div class="orders-card">
+                <h3 class="section-title">سفارشات قبلی</h3>
+                <div class="orders-grid" id="ordersList"></div>
+            </div>
+        </div>
+
+        <div class="tab-content active" id="wishlistTab">
+            <div class="wishlist-card">
+                <h3 class="section-title">محصولات مورد علاقه</h3>
+                <div class="wishlist-grid" id="wishlistList"></div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="cartTab">
+            <div class="cart-card">
+                <h3 class="section-title">سبد خرید شما</h3>
+                <div class="cart-items-list" id="cartItemsList"></div>
+                <div class="cart-summary" id="cartSummary"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="row">
+            <div class="col">
+                <img src="images/logo6.png" class="flogo" alt="Game Shop Logo">
+                <p>فروشگاه بازی ارائه‌دهنده انواع کنسول‌های بازی، بازی‌های PS4 و PS5 و سایر لوازم جانبی</p>
+            </div>
+            <div class="col">
+                <h3>دسترسی سریع</h3>
+                <ul>
+                    <li><a href="./wishlist.html">لیست علاقه‌مندی‌ها</a></li>
+                    <li><a href="./accesories.html">لوازم جانبی</a></li>
+                    <li><a href="./aboutus.html">درباره ما</a></li>
+                    <li><a href="./contactus.html">تماس با ما</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>اطلاعات تماس</h3>
+                <ul>
+                    <li><a href="tel:22161112">22161112</a></li>
+                    <li><a href="#">08:00 - 21:00</a></li>
+                    <li><a href="#"> تهران، خیابان ولیعصر</a></li>
+                    <li><a href="mailto:GameShop@gmail.com"> GameShop@gmail.com</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>با ما در ارتباط باشید</h3>
+                <div class="footer-fav-wrap">
+                    <button type="button" class="icon-btn fav-btn"><img src="images/1.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/2.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/3.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/4.png" alt="icon" class="icon-img heart-icon"></button>
+                </div>
+                <form action="" method="post">
+                    <input type="email" placeholder="ایمیل خود را وارد کنید" required>
+                    <button type="submit">→</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+    <div class="menu-overlay" id="menu-overlay"></div>
+    <nav class="side-menu" id="side-menu">
+        <button class="close-menu-btn" id="close-menu-btn">&times;</button>
+        <a href="./index.html">صفحه اصلی</a>
+        <a href="./accesories.html">محصولات</a>
+        <a href="./aboutus.html">درباره ما</a>
+        <a href="./contactus.html">ارتباط با ما</a>
+    </nav>
+
+    <div id="cart-panel">
+        <div id="cart-header">
+            <h3>سبد خرید</h3>
+            <button id="close-cart">&times;</button>
+        </div>
+        <div id="cart-items"></div>
+        <div id="cart-footer">
+            <div id="cart-total">جمع: 0 تومان</div>
+            <button id="view-cart">مشاهده سبد</button>
+            <button id="checkout-btn">تسویه حساب</button>
+        </div>
+    </div>
+
+    <script src="./js/userStorage.js"></script>
+    <script src="./js/header&footer.js"></script>
+    <script src="./js/account.js"></script>
+</body>
+
+</html>

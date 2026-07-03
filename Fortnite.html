@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>گیم لند</title>
+
+
+    <link rel="stylesheet" href="./style/headerStyle.css" />
+    <link rel="stylesheet" href="./style/Fortnite.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ========== SITE HEADER START ========== -->
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+
+        <!-- لوگو -->
+        <a href="./index.html" class="logo">
+            <img src="images/Asset 4.png" class="hlogo" alt="گیم لند">
+        </a>
+
+        <!-- ناوبار دسکتاپ -->
+        <nav class="navbar">
+            <a href="./index.html">صفحه اصلی</a>
+            <a href="./accesories.html">محصولات</a>
+            <a href="./aboutus.html">درباره ما</a>
+            <a href="./contactus.html">ارتباط با ما</a>
+        </nav>
+
+        <!-- آیکون‌ها -->
+        <div class="iicon">
+
+            <!-- تاگل تم (دسکتاپ) -->
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم">
+                <svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="4.5"/>
+                    <line x1="12" y1="2" x2="12" y2="4"/>
+                    <line x1="12" y1="20" x2="12" y2="22"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="2" y1="12" x2="4" y2="12"/>
+                    <line x1="20" y1="12" x2="22" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <span class="toggle-ball"></span>
+                <svg class="moon" width="14" height="14" viewBox="0 0 24 24"
+                     fill="currentColor" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+
+            <div class="header-divider"></div>
+
+            <!-- جستجو -->
+            <button type="button" class="icon-btn" id="search-btn" aria-label="جستجو">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </button>
+
+            <!-- سبد خرید -->
+            <button type="button" class="icon-btn" id="cart-btn" aria-label="سبد خرید">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 01-8 0"/>
+                </svg>
+                <span id="cart-count">0</span>
+            </button>
+
+            <!-- کاربر -->
+            <button type="button" class="icon-btn" id="login-btn" aria-label="ورود">
+                <svg viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="2.2">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+            </button>
+
+            <!-- علاقه‌مندی -->
+            <button type="button" class="icon-btn" id="fav-btn" aria-label="علاقه‌مندی‌ها">
+                <svg viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.5">
+                    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                </svg>
+                <span id="fav-count">0</span>
+            </button>
+
+            <!-- همبرگر موبایل -->
+            <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="منو">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <!-- فرم جستجو -->
+        <form class="search-form" id="searchForm" onsubmit="return false">
+            <input type="search" placeholder="جستجو کنید..." aria-label="جستجو">
+            <button type="submit" class="search-submit">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </button>
+        </form>
+
+        <!-- باکس لاگین -->
+        <div class="login-form" id="loginBox">
+            <h3>ورود یا ثبت نام</h3>
+            <a href="./login.html" class="login-btn-link">ورود</a>
+            <a href="./register.html" class="login-btn-link">ثبت نام</a>
+        </div>
+
+    </header>
+
+    <div class="header-spacer"></div>
+
+    <!-- ========== سبد خرید کشویی ========== -->
+    <div id="cart-panel">
+        <div id="cart-header">
+            <h2>سبد خرید شما</h2>
+            <button id="close-cart">✕</button>
+        </div>
+        <div id="cart-items"></div>
+        <div id="cart-footer">
+            <div id="cart-total">مجموع: ۰ تومان</div>
+            <button id="view-cart">مشاهده سبد خرید</button>
+            <button id="checkout-btn">تسویه حساب</button>
+        </div>
+    </div>
+
+    <!-- ========== OVERLAY ========== -->
+    <div class="menu-overlay" id="menu-overlay"></div>
+
+    <!-- ========== SIDE MENU ========== -->
+    <nav class="side-menu" id="side-menu">
+        <div class="side-menu-top">
+            <button class="close-menu-btn" id="close-menu-btn">&times;</button>
+            <button type="button" class="theme-toggle-mobile" id="themeToggleMobile" aria-label="تغییر تم">
+                <svg class="sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="4.5"/>
+                    <line x1="12" y1="2" x2="12" y2="4"/>
+                    <line x1="12" y1="20" x2="12" y2="22"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="2" y1="12" x2="4" y2="12"/>
+                    <line x1="20" y1="12" x2="22" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <span class="toggle-ball"></span>
+                <svg class="moon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+        <a href="./index.html">صفحه اصلی</a>
+        <a href="./accesories.html">محصولات</a>
+        <a href="./aboutus.html">درباره ما</a>
+        <a href="./contactus.html">ارتباط با ما</a>
+    </nav>
+    <!-- ========== SITE HEADER END ========== -->
+
+    <!-- ========== محتوای اصلی صفحه Fortnite ========== -->
+
+    <!-- پارتیکل‌های پس‌زمینه -->
+    <div class="particles" id="particles"></div>
+
+    <!-- نوار پیشرفت -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- هدر مقاله -->
+    <div class="article-header">
+        <img src="images/pic2.jpg" class="header-image" alt="Fortnite Chapter 5">
+        <div class="header-overlay"></div>
+        <div class="header-glow"></div>
+        <div class="header-content">
+            <div class="article-title">
+                <span class="game-badge"><i class="fas fa-crown"></i>  CHAPTER 5 - SEASON 1  <i class="fas fa-crown"></i></span>
+                <h1>Fortnite<br>میدان نبرد نوین</h1>
+                <p>تجربه‌ای تازه از نبرد ۱۰۰ نفره با امکانات بی‌نظیر و گرافیک خیره‌کننده</p>
+                <div class="article-meta">
+                    <span><i class="fas fa-calendar-alt"></i> ۳ دسامبر ۲۰۲۴</span>
+                    <span><i class="fas fa-star"></i> ۸.۹/۱۰ امتیاز</span>
+                    <span><i class="fas fa-gamepad"></i> تمام پلتفرم‌ها</span>
+                    <span><i class="fas fa-users"></i> ۵M+ بازیکن</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- محتوای اصلی -->
+    <div class="article-container">
+        <div class="intro-card">
+            <p>فصل پنجم Fortnite با عنوان "میدان نبرد نوین" بالاخره منتشر شد! این فصل جدید با نقشه‌ای کاملاً بازطراحی شده، سلاح‌های مدرن و تحولات عظیم در گیم‌پلی، تجربه‌ای تازه و هیجان‌انگیز را برای بازیکنان به ارمغان آورده است.</p>
+            <p>در این مقاله به بررسی کامل ویژگی‌های جدید، تغییرات نقشه، سلاح‌های اضافه شده و هر آنچه باید درباره فصل پنجم Fortnite بدانید می‌پردازیم.</p>
+            <div class="quote">
+                <i class="fas fa-quote-right" style="color: #B76BD6; margin-left: 12px;"></i> این بهترین فصل Fortnite تا به امروز است! ترکیب سلاح‌های جدید و نقشه‌ی بازطراحی شده، تجربه‌ای کاملاً متفاوت خلق کرده.
+                <div style="margin-top: 12px; font-size: 0.85rem; color: #B76BD6;">— نقد IGN</div>
+            </div>
+        </div>
+
+        <!-- بخش امکانات ویژه -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#B76BD6" stroke-width="1.5" fill="none"/>
+                        <path d="M2 17L12 22L22 17" stroke="#B76BD6" stroke-width="1.5" fill="none"/>
+                        <path d="M2 12L12 17L22 12" stroke="#B76BD6" stroke-width="1.5" fill="none"/>
+                    </svg>
+                </div>
+                <h4>نقشه بازطراحی شده</h4>
+                <p>۱۱ بیوم متفاوت، مکان‌های مخفی و لوکیشن‌های حماسی برای نبردهای نفس‌گیر</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L15 8.5L22 9.5L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.5L9 8.5L12 2Z" stroke="#B76BD6" stroke-width="1.5" fill="none"/>
+                    </svg>
+                </div>
+                <h4>سلاح‌های جدید</h4>
+                <p>بیش از ۱۵ سلاح جدید شامل تفنگ‌های مدرن، اسلحه‌های انرژی و شمشیرهای افسانه‌ای</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="9" stroke="#B76BD6" stroke-width="1.5" fill="none"/>
+                        <path d="M12 8V12L14 14" stroke="#B76BD6" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <h4>وسایل نقلیه جدید</h4>
+                <p>خودروهای سریع، ماشین‌های زرهی، موتورسیکلت‌های آفرود و قایق‌های تندرو</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 4C8.5 4 5.5 6 4.5 9.5C5 12 7 14 9.5 14.5C12 15 14 17 14.5 19.5C17.5 18 20 15 20 12C20 7.5 16.5 4 12 4Z" stroke="#B76BD6" stroke-width="1.5" fill="none"/>
+                        <circle cx="12" cy="12" r="2" fill="#B76BD6"/>
+                    </svg>
+                </div>
+                <h4>قابلیت‌های ویژه</h4>
+                <p>قدرت‌های جدید، دوجمله‌ای‌های پیشرفته و حرکت‌های آکروباتیک ناب</p>
+            </div>
+        </div>
+
+        <!-- بخش بیشتر بخوانید -->
+        <div class="read-more-section">
+            <div class="section-title">
+                <i class="fas fa-skull"></i>
+                <span>جزئیات کامل فصل پنجم</span>
+            </div>
+            <div class="content-text" id="shortContent">
+                <p>🎮 فصل پنجم Fortnite با نقشه‌ای کاملاً جدید و مکانیک‌های نوآورانه منتشر شد!</p>
+                <p>🗺️ ۱۱ بیوم جدید از جمله جنگل انبوه، بیابان سوزان، شهر یخی و پایگاه نظامی مخفی</p>
+                <p>🔫 سیستم جدید ارتقای سلاح‌ها و کرافت آیتم‌های استراتژیک</p>
+            </div>
+
+            <div id="fullContent" class="full-content">
+                <div class="content-text">
+                    <h3>🎯 نقشه جدید Fortnite Chapter 5</h3>
+                    <p>نقشه فصل پنجم با الهام از مکان‌های واقعی و فانتزی طراحی شده است. از جنگل‌های انبوه آمازون گرفته تا بیابان‌های سوزان صحرا و مناطق یخی قطب جنوب، هر بیوم تجربه‌ای منحصر به فرد را ارائه می‌دهد. لوکیشن‌های جدید شامل:</p>
+                    <ul class="feature-list">
+                        <li><strong>پایگاه ریبل:</strong> یک پایگاه نظامی مخفی با تجهیزات پیشرفته و اتاق‌های اسرارآمیز</li>
+                        <li><strong>شهر اسلاپ:</strong> منطقه شهری با ساختمان‌های بلند و نبردهای نزدیک و نفس‌گیر</li>
+                        <li><strong>جنگل سرخ:</strong> جنگلی انبوه با پوشش گیاهی زیاد برای کمین‌های استراتژیک</li>
+                        <li><strong>قله یخی:</strong> منطقه کوهستانی با دید عالی به کل نقشه و برف‌های سنگین</li>
+                    </ul>
+
+                    <h3>🔫 سلاح‌های جدید و سیستم ارتقا</h3>
+                    <p>فصل پنجم بیش از ۱۵ سلاح جدید به بازی اضافه کرده است. از تفنگ‌های تهاجمی مدرن گرفته تا اسلحه‌های انرژی و شمشیرهای مخصوص. سیستم ارتقای سلاح‌ها نیز کاملاً متحول شده و اکنون می‌توانید با جمع‌آوری قطعات، اسلحه‌های خود را به سطوح بالاتر
+                        ارتقا دهید.</p>
+                    <ul class="feature-list">
+                        <li><strong>MK-Alpha:</strong> تفنگ تهاجمی با نرخ آتش بالا و دقت عالی برای نبردهای میان‌برد</li>
+                        <li><strong>Frenzy Auto:</strong> شاتگان اتوماتیک برای نبردهای نزدیک با نرخ آسیب بالا</li>
+                        <li><strong>Enforcer AR:</strong> تفنگ تک تیرانداز نیمه اتوماتیک برای حذف اهداف دوربرد</li>
+                        <li><strong>Hammer Pump:</strong> شاتگان قدرتمند با یک شات حذف‌کننده برای لحظات حساس</li>
+                    </ul>
+
+                    <h3>🚗 وسایل نقلیه جدید</h3>
+                    <p>سیستم حمل و نقل در فصل پنجم تنوع بیشتری پیدا کرده است. وسایل نقلیه جدید با قابلیت‌های ویژه:</p>
+                    <ul class="feature-list">
+                        <li><strong>خودروی زرهی:</strong> محافظت بالا در برابر شلیک‌ها با زره ۵۰۰ امتیازی</li>
+                        <li><strong>موتور سیکلت آفرود:</strong> سرعت بالا و مانورپذیری عالی در مناطق کوهستانی</li>
+                        <li><strong>قایق تندرو:</strong> حمل و نقل سریع در آب با قابلیت نصب مسلسل</li>
+                        <li><strong>پهپاد حمل و نقل:</strong> جابجایی سریع بین بیوم‌های مختلف در کمتر از ۳۰ ثانیه</li>
+                    </ul>
+
+                    <h3>🎭 رویدادهای زنده و بتل پس</h3>
+                    <p>فصل پنجم با بتل‌پس پر زرق و برقی همراه است که شامل بیش از ۱۰۰ جایزه متنوع می‌شود. اسکین‌های جدید، ایموت‌های خاص و اسلحه‌های تزئینی از جمله جوایز این فصل هستند. همچنین رویدادهای زنده هفتگی با جوایز نفیس در طول فصل برگزار خواهد شد.</p>
+
+                    <div class="quote">
+                        <i class="fas fa-quote-right" style="color: #B76BD6; margin-left: 12px;"></i> Fortnite بار دیگر ثابت کرد که پادشاه بتل رویال است. فصل پنجم یکی از بهترین آپدیت‌های تاریخ این بازی محسوب می‌شود.
+                        <div style="margin-top: 12px; font-size: 0.85rem;">— GameSpot</div>
+                    </div>
+
+                    <h3>📊 آمار و ارقام شگفت‌انگیز فصل پنجم</h3>
+                    <ul class="feature-list">
+                        <li>بیش از ۵ میلیون بازیکن همزمان در ۲۴ ساعت اول انتشار</li>
+                        <li>۱۱ بیوم جدید با جزئیات کامل و گرافیک نسل جدید</li>
+                        <li>۱۵ اسلحه جدید و ۶ وسیله نقلیه تازه با قابلیت‌های ویژه</li>
+                        <li>بیش از ۱۰۰ جایزه در بتل‌پس فصل پنجم شامل اسکین‌های افسانه‌ای</li>
+                        <li>۴ رویداد زنده بزرگ در طول فصل با جوایز نفیس و انحصاری</li>
+                        <li>رکورد ۸.۹ میلیون بیننده همزمان در توییچ در اولین روز انتشار</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button class="read-more-btn" id="readMoreBtn">
+                <span id="btnText">بیشتر بخوانید</span>
+                <i class="fas fa-chevron-down" id="btnIcon"></i>
+            </button>
+        </div>
+
+        <!-- گالری تصاویر -->
+        <div class="gallery-section">
+            <div class="section-title">
+                <i class="fas fa-images"></i>
+                <span>گالری تصاویر</span>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/pic3.jpg" alt="Battle Pass">
+                    <div class="gallery-overlay">اسکین‌های بتل‌پس</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/pic2.jpg" alt="New Weapons">
+                    <div class="gallery-overlay">سلاح‌های جدید</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/pic7.jpg" alt="Vehicles">
+                    <div class="gallery-overlay">وسایل نقلیه جدید</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/pic1.jpg" alt="New Map">
+                    <div class="gallery-overlay">نقشه جدید</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/pic5.jpg" alt="Gameplay">
+                    <div class="gallery-overlay">گیم‌پلی هیجان‌انگیز</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/pic4.jpg" alt="Locations">
+                    <div class="gallery-overlay">لوکیشن‌های جدید</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-to-top" id="backToTop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor"/>
+        </svg>
+    </div>
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="row">
+            <div class="col">
+                <img src="images/logo6.png" class="flogo" alt="Game Shop Logo">
+                <p>فروشگاه بازی ارائه‌دهنده انواع کنسول‌های بازی، بازی‌های PS4 و PS5 و سایر لوازم جانبی</p>
+            </div>
+            <div class="col">
+                <h3>دسترسی سریع</h3>
+                <ul>
+                    <li><a href="./wishlist.html">لیست علاقه‌مندی‌ها</a></li>
+                    <li><a href="./accesories.html">لوازم جانبی</a></li>
+                    <li><a href="./aboutus.html">درباره ما</a></li>
+                    <li><a href="./contactus.html">تماس با ما</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>اطلاعات تماس</h3>
+                <ul>
+                    <li><a href="tel:22161112">22161112</a></li>
+                    <li><a href="#">08:00 - 21:00</a></li>
+                    <li><a href="#"> تهران، خیابان ولیعصر</a></li>
+                    <li><a href="mailto:GameShop@gmail.com"> GameShop@gmail.com</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>با ما در ارتباط باشید</h3>
+                <div class="footer-fav-wrap">
+                    <button type="button" class="icon-btn fav-btn"><img src="images/1.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/2.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/3.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/4.png" alt="icon" class="icon-img heart-icon"></button>
+                </div>
+                <form action="" method="post">
+                    <input type="email" placeholder="ایمیل خود را وارد کنید" required>
+                    <button type="submit">→</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/header&footer.js"></script>
+    <script>
+        // ========== اسکریپت‌های اختصاصی صفحه Fortnite ==========
+
+        // پارتیکل‌های پس‌زمینه
+        function createParticles() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 100 + 30;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 15 + 8 + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // بیشتر بخوانید
+        const readMoreBtn = document.getElementById("readMoreBtn");
+        const fullContent = document.getElementById("fullContent");
+        const btnText = document.getElementById("btnText");
+        const btnIcon = document.getElementById("btnIcon");
+
+        if (readMoreBtn) {
+            readMoreBtn.onclick = () => {
+                const isOpen = fullContent.classList.contains("show");
+                if (isOpen) {
+                    fullContent.classList.remove("show");
+                    btnText.textContent = "بیشتر بخوانید";
+                    btnIcon.classList.remove("fa-chevron-up");
+                    btnIcon.classList.add("fa-chevron-down");
+                } else {
+                    fullContent.classList.add("show");
+                    btnText.textContent = "بستن";
+                    btnIcon.classList.remove("fa-chevron-down");
+                    btnIcon.classList.add("fa-chevron-up");
+                }
+            };
+        }
+
+        // نوار پیشرفت اسکرول
+        window.addEventListener("scroll", () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            const progressBar = document.getElementById("progressBar");
+            if (progressBar) progressBar.style.width = scrolled + "%";
+        });
+
+        // دکمه بازگشت به بالا
+        const backToTop = document.getElementById("backToTop");
+        if (backToTop) {
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 300) {
+                    backToTop.classList.add("show");
+                } else {
+                    backToTop.classList.remove("show");
+                }
+            });
+            backToTop.onclick = () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            };
+        }
+    </script>
+</body>
+
+</html>

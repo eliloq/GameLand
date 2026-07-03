@@ -1,0 +1,947 @@
+@font-face {
+    font-family: 'Vazir';
+    src: url('../fonts/Vazir.ttf') format('truetype');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+        font-family: 'Vazir', 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+    font-family: 'Vazir', 'Tahoma', sans-serif;
+    background: #0a0a0f;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+.wishlist-btn {
+    background: rgba(255, 71, 87, 0.15);
+    border: 1px solid rgba(255, 71, 87, 0.3);
+    padding: 14px 25px;
+    border-radius: 12px;
+    color: #ff4757;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 15px;
+    font-weight: bold;
+    display: none;
+}
+
+
+/* انیمیشن‌ها */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes glowPulse {
+    0% {
+        box-shadow: 0 0 5px rgba(103, 75, 210, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(103, 75, 210, 0.6);
+    }
+    100% {
+        box-shadow: 0 0 5px rgba(103, 75, 210, 0.3);
+    }
+}
+
+@keyframes imageTransition {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-3px);
+    }
+    75% {
+        transform: translateX(3px);
+    }
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+
+/* دکمه بازگشت */
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(103, 75, 210, 0.2);
+    border: 1px solid rgba(103, 75, 210, 0.3);
+    padding: 8px 20px;
+    border-radius: 25px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: rgba(103, 75, 210, 0.4);
+    transform: translateX(-5px);
+    border-color: #674BD2;
+}
+
+
+/* بخش اصلی محصول */
+
+.product-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.product-main .gallery-section {
+    animation: slideInLeft 0.6s ease;
+}
+
+.product-main .product-info {
+    animation: slideInRight 0.6s ease;
+}
+
+
+/* گالری تصاویر */
+
+.gallery-section {
+    background: linear-gradient(135deg, rgba(20, 28, 50, 0.95), rgba(15, 20, 40, 0.98));
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid rgba(103, 75, 210, 0.25);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.main-image {
+    width: 100%;
+    height: 400px;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #0f0c1f, #1a1635);
+    position: relative;
+}
+
+.main-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+    animation: imageTransition 0.3s ease;
+    background: #0f0c1f;
+}
+
+.main-image:hover img {
+    transform: scale(1.05);
+}
+
+.thumbnail-list {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.thumbnail-list::-webkit-scrollbar {
+    height: 4px;
+}
+
+.thumbnail-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.thumbnail-list::-webkit-scrollbar-thumb {
+    background: #674BD2;
+    border-radius: 10px;
+}
+
+.thumbnail {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.thumbnail:hover {
+    transform: scale(1.05);
+    border-color: #674BD2;
+}
+
+.thumbnail.active {
+    border-color: #674BD2;
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(103, 75, 210, 0.5);
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* اطلاعات محصول */
+
+.product-info {
+    background: linear-gradient(135deg, rgba(20, 28, 50, 0.95), rgba(15, 20, 40, 0.98));
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid rgba(103, 75, 210, 0.25);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.product-info h1 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.product-category {
+    display: inline-block;
+    background: rgba(103, 75, 210, 0.25);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #674BD2;
+    margin-bottom: 20px;
+    border: 1px solid rgba(103, 75, 210, 0.3);
+}
+
+.price-section {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(103, 75, 210, 0.2);
+}
+
+.current-price {
+    font-size: 32px;
+    font-weight: bold;
+    color: #674BD2;
+}
+
+.old-price {
+    font-size: 18px;
+    color: #888;
+    text-decoration: line-through;
+    margin-right: 10px;
+}
+
+.discount-badge {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-right: 10px;
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.quantity-selector label {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-controls button {
+    background: rgba(103, 75, 210, 0.2);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.quantity-controls button:hover {
+    background: #674BD2;
+    transform: scale(1.05);
+}
+
+.quantity-controls span {
+    font-size: 18px;
+    font-weight: bold;
+    min-width: 50px;
+    text-align: center;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.add-to-cart {
+    flex: 1;
+    background: linear-gradient(135deg, #674BD2, #8e44ad);
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-to-cart:hover {
+    transform: translateY(-2px);
+    animation: glowPulse 0.5s ease;
+}
+
+.wishlist-btn {
+    background: rgba(255, 71, 87, 0.15);
+    border: 1px solid rgba(255, 71, 87, 0.3);
+    padding: 14px 25px;
+    border-radius: 12px;
+    color: #ff4757;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.wishlist-btn:hover {
+    background: rgba(255, 71, 87, 0.3);
+    transform: scale(1.02);
+}
+
+.meta-info {
+    border-top: 1px solid rgba(103, 75, 210, 0.2);
+    padding-top: 20px;
+}
+
+.meta-info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 8px 0;
+}
+
+.meta-info-item .label {
+    color: #888;
+    font-size: 13px;
+    width: 90px;
+}
+
+.meta-info-item .value {
+    color: #fff;
+    font-size: 13px;
+}
+
+.meta-info-item .in-stock {
+    color: #2ecc71;
+}
+
+
+/* توضیحات محصول */
+
+.description-section {
+    background: linear-gradient(135deg, rgba(20, 28, 50, 0.95), rgba(15, 20, 40, 0.98));
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 60px;
+    border: 1px solid rgba(103, 75, 210, 0.25);
+    animation: fadeInUp 0.7s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.description-section h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #674BD2;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(103, 75, 210, 0.3);
+}
+
+.description-section p {
+    color: #ccc;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+
+/* محصولات مرتبط */
+
+.related-section {
+    animation: fadeInUp 0.8s ease;
+}
+
+.related-section h2 {
+    font-size: 20px;
+    margin-bottom: 25px;
+    color: #674BD2;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(103, 75, 210, 0.3);
+}
+
+.related-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.related-card {
+    background: linear-gradient(135deg, rgba(20, 28, 50, 0.9), rgba(15, 20, 40, 0.95));
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    border: 1px solid rgba(103, 75, 210, 0.15);
+}
+
+.related-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: rgba(103, 75, 210, 0.5);
+    box-shadow: 0 15px 30px rgba(103, 75, 210, 0.2);
+}
+
+.related-image {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    background: #0f0c1f;
+    position: relative;
+}
+
+.related-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+    background: #0f0c1f;
+}
+
+.related-card:hover .related-image img {
+    transform: scale(1.08);
+}
+
+.related-card h4 {
+    padding: 14px 14px 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+}
+
+.related-card .related-price {
+    padding: 0 14px 14px;
+}
+
+.related-card .related-current-price {
+    color: #674BD2;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.related-card .related-old-price {
+    font-size: 12px;
+    color: #888;
+    text-decoration: line-through;
+    margin-right: 6px;
+}
+
+
+
+#checkout-btn {
+    background: linear-gradient(135deg, #674BD2, #8e44ad);
+    color: #fff;
+}
+
+#checkout-btn:hover {
+    transform: translateY(-2px);
+}
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background: linear-gradient(135deg, #674BD2, #8e44ad);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 30px;
+    z-index: 1001;
+    animation: fadeIn 0.3s ease;
+    font-size: 13px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 768px) {
+    .product-main {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .main-image {
+        height: 280px;
+    }
+    .container {
+        padding: 20px 15px;
+    }
+
+    .related-products {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+    }
+    .thumbnail {
+        width: 65px;
+        height: 65px;
+    }
+}
+
+/* ============================================ */
+/* LIGHT MODE STYLES - PREMIUM VERSION          */
+/* ============================================ */
+
+body.light-mode {
+    background: linear-gradient(135deg, #f0f4fa 0%, #e9eef5 100%);
+    color: #1e293b;
+}
+
+/* کانتینر و بخش‌های اصلی در لایت مود */
+body.light-mode .container {
+    background: transparent;
+}
+
+body.light-mode .back-btn {
+    background: rgba(103, 75, 210, 0.12);
+    border-color: rgba(103, 75, 210, 0.25);
+    color: #1e293b;
+    backdrop-filter: blur(4px);
+}
+
+body.light-mode .back-btn:hover {
+    background: rgba(103, 75, 210, 0.25);
+    border-color: #674BD2;
+    color: #674BD2;
+    transform: translateX(-5px);
+}
+
+/* گالری تصاویر - لایت مود با سایه ملایم */
+body.light-mode .gallery-section {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(103, 75, 210, 0.18);
+    box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(103, 75, 210, 0.05);
+}
+
+body.light-mode .main-image {
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.02), 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+body.light-mode .main-image img {
+    background: #f8fafc;
+}
+
+/* تامبنیل‌ها */
+body.light-mode .thumbnail {
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+body.light-mode .thumbnail.active {
+    border-color: #674BD2;
+    box-shadow: 0 0 0 3px rgba(103, 75, 210, 0.15), 0 4px 10px rgba(103, 75, 210, 0.2);
+}
+
+body.light-mode .thumbnail-list::-webkit-scrollbar-track {
+    background: rgba(103, 75, 210, 0.08);
+    border-radius: 10px;
+}
+
+body.light-mode .thumbnail-list::-webkit-scrollbar-thumb {
+    background: #674BD2;
+    border-radius: 10px;
+}
+
+/* باکس اطلاعات محصول - شیشه‌ای مدرن */
+body.light-mode .product-info {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(103, 75, 210, 0.18);
+    box-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(103, 75, 210, 0.04);
+}
+
+body.light-mode .product-info h1 {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+body.light-mode .product-category {
+    background: linear-gradient(135deg, rgba(103, 75, 210, 0.12), rgba(103, 75, 210, 0.06));
+    color: #674BD2;
+    border: 1px solid rgba(103, 75, 210, 0.2);
+}
+
+body.light-mode .price-section {
+    border-bottom-color: rgba(103, 75, 210, 0.12);
+}
+
+body.light-mode .current-price {
+    color: #674BD2;
+    font-weight: 800;
+}
+
+body.light-mode .old-price {
+    color: #94a3b8;
+}
+
+body.light-mode .discount-badge {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+/* سِلکتور تعداد */
+body.light-mode .quantity-selector label {
+    color: #475569;
+    font-weight: 500;
+}
+
+body.light-mode .quantity-controls button {
+    background: rgba(103, 75, 210, 0.1);
+    color: #1e293b;
+    border: 1px solid rgba(103, 75, 210, 0.15);
+}
+
+body.light-mode .quantity-controls button:hover {
+    background: #674BD2;
+    color: #fff;
+    border-color: #674BD2;
+}
+
+body.light-mode .quantity-controls span {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+/* دکمه افزودن به سبد خرید */
+body.light-mode .add-to-cart {
+    background: linear-gradient(135deg, #674BD2, #7c3aed);
+    box-shadow: 0 4px 12px rgba(103, 75, 210, 0.25);
+}
+
+body.light-mode .add-to-cart:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(103, 75, 210, 0.35);
+}
+
+/* دکمه علاقه‌مندی */
+body.light-mode .wishlist-btn {
+    background: rgba(239, 68, 68, 0.08);
+    border-color: rgba(239, 68, 68, 0.25);
+    color: #ef4444;
+}
+
+body.light-mode .wishlist-btn:hover {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: #ef4444;
+}
+
+/* متا اطلاعات */
+body.light-mode .meta-info {
+    border-top-color: rgba(103, 75, 210, 0.12);
+}
+
+body.light-mode .meta-info-item .label {
+    color: #64748b;
+    font-weight: 500;
+}
+
+body.light-mode .meta-info-item .value {
+    color: #1e293b;
+    font-weight: 500;
+}
+
+body.light-mode .meta-info-item .in-stock {
+    color: #10b981;
+    font-weight: 600;
+}
+
+/* بخش توضیحات - با سایه ملایم */
+body.light-mode .description-section {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(103, 75, 210, 0.15);
+    box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.06);
+}
+
+body.light-mode .description-section h2 {
+    color: #674BD2;
+    border-bottom-color: rgba(103, 75, 210, 0.25);
+    font-weight: 700;
+}
+
+body.light-mode .description-section p {
+    color: #334155;
+    line-height: 1.85;
+}
+
+/* محصولات مرتبط - کارت‌های شیشه‌ای */
+body.light-mode .related-section h2 {
+    color: #674BD2;
+    border-bottom-color: rgba(103, 75, 210, 0.25);
+    font-weight: 700;
+}
+
+body.light-mode .related-card {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(103, 75, 210, 0.12);
+    box-shadow: 0 12px 25px -10px rgba(0, 0, 0, 0.06);
+}
+
+body.light-mode .related-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    border-color: rgba(103, 75, 210, 0.35);
+    box-shadow: 0 25px 35px -14px rgba(103, 75, 210, 0.2);
+}
+
+body.light-mode .related-image {
+    background: #f1f5f9;
+}
+
+body.light-mode .related-card h4 {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+body.light-mode .related-card .related-current-price {
+    color: #674BD2;
+    font-weight: 700;
+}
+
+body.light-mode .related-card .related-old-price {
+    color: #94a3b8;
+}
+
+/* پنل سبد خرید در لایت مود */
+body.light-mode #cart-panel {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border-left: 1px solid rgba(103, 75, 210, 0.2);
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.08);
+}
+
+body.light-mode #cart-header {
+    border-bottom-color: rgba(103, 75, 210, 0.15);
+}
+
+body.light-mode #cart-header h2 {
+    color: #0f172a;
+}
+
+body.light-mode #close-cart {
+    color: #64748b;
+}
+
+body.light-mode #close-cart:hover {
+    color: #ef4444;
+}
+
+body.light-mode #cart-items {
+    color: #1e293b;
+}
+
+body.light-mode #cart-footer {
+    border-top-color: rgba(103, 75, 210, 0.15);
+}
+
+body.light-mode #cart-total {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+body.light-mode #view-cart {
+    background: rgba(103, 75, 210, 0.1);
+    color: #674BD2;
+    border: 1px solid rgba(103, 75, 210, 0.25);
+}
+
+body.light-mode #view-cart:hover {
+    background: rgba(103, 75, 210, 0.2);
+}
+
+body.light-mode #checkout-btn {
+    background: linear-gradient(135deg, #674BD2, #7c3aed);
+    box-shadow: 0 4px 12px rgba(103, 75, 210, 0.3);
+}
+
+/* منوی کناری (ساید منو) در لایت مود */
+body.light-mode .side-menu {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(16px);
+    border-right: 1px solid rgba(103, 75, 210, 0.15);
+}
+
+body.light-mode .side-menu a {
+    color: #1e293b;
+}
+
+body.light-mode .side-menu a:hover {
+    background: rgba(103, 75, 210, 0.08);
+    color: #674BD2;
+}
+
+/* فوتر در لایت مود */
+body.light-mode footer {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(103, 75, 210, 0.12);
+}
+
+body.light-mode footer .col h3 {
+    color: #0f172a;
+}
+
+body.light-mode footer .col p,
+body.light-mode footer .col ul li a {
+    color: #475569;
+}
+
+body.light-mode footer .col ul li a:hover {
+    color: #674BD2;
+}
+
+body.light-mode footer input[type="email"] {
+    background: #f1f5f9;
+    border: 1px solid rgba(103, 75, 210, 0.2);
+    color: #1e293b;
+}
+
+body.light-mode footer input[type="email"]::placeholder {
+    color: #94a3b8;
+}
+
+body.light-mode footer form button {
+    background: #674BD2;
+    color: #fff;
+}
+
+/* توست نوتیفیکیشن */
+body.light-mode .toast {
+    background: linear-gradient(135deg, #674BD2, #7c3aed);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(103, 75, 210, 0.3);
+}
+
+/* اسکرول بار در لایت مود */
+body.light-mode ::-webkit-scrollbar-track {
+    background: #e2e8f0;
+}
+
+body.light-mode ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+body.light-mode ::-webkit-scrollbar-thumb:hover {
+    background: #674BD2;
+}
+/* اصلاح رنگ فلش دکمه بازگشت در لایت مود */
+body.light-mode .back-btn svg {
+    stroke: #674BD2;
+}
+
+/* همچنین برای حالت هاور */
+body.light-mode .back-btn:hover svg {
+    stroke: #674BD2;
+    transform: translateX(-3px);
+    transition: transform 0.3s ease;
+}
+
+
+
+
+
+
+
+
+.value.in-stock  { color: #10b981; }
+.value.low-stock { color: #fbbf24; }
+.value.out-of-stock { color: #ef4444; }

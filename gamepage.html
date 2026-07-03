@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>بازی │ سرزمین بازی</title>
+    <!-- CSS sheets -->
+    <link rel="stylesheet" href="./style/mainGame.css" />
+    <link rel="stylesheet" href="./style/whac.css" />
+    <link rel="stylesheet" href="./style/mines.css" />
+    <link rel="stylesheet" href="./style/memory.css" />
+</head>
+
+<body>
+    <div id="app-root-container" class="root-container">
+        <!-- App Global Navigation Header -->
+        <header class="app-header" id="app-main-header">
+            <div class="logo-container">
+                <div class="logo-sym">
+                    <!-- Awesome styled SVG of a gaming controller -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="6" y1="12" x2="10" y2="12"></line>
+              <line x1="8" y1="10" x2="8" y2="14"></line>
+              <line x1="15" y1="13" x2="15.01" y2="13"></line>
+              <line x1="18" y1="11" x2="18.01" y2="11"></line>
+              <rect x="2" y="6" width="20" height="12" rx="3"></rect>
+            </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>به شهربازی خوش آمدید</h1>
+                    <p>مرکز بازی‌های آنلاین تجهیزات گیمینگ</p>
+                </div>
+            </div>
+            <div>
+                <a href="./index.html" class="home-btn"> بازگشت به صفحه اصلی </a>
+            </div>
+        </header>
+        <!-- Main Lobby Event View (Modern Game Hub) -->
+        <main class="lobby-view-section" id="lobby-view">
+            <!-- SECTION 1 & 2: Hero Stage & Player Profile Bento Banner -->
+            <div class="lobby-bento-hero">
+                <!-- SECTION 1: EVENT HERO AREA -->
+                <div class="bento-panel panel-gradient hero-area-panel" id="hero-area-panel">
+                    <div class="panel-border-glow"></div>
+                    <div class="hero-content">
+                        <div class="hero-badge">
+                            🏆 رویداد ویژه سرزمین بازی : بازی و جایزه
+                        </div>
+                        <h1 class="hero-title animate-pulse-text">
+                            🎮 بازی کن و برنده شو
+                        </h1>
+                        <p class="hero-subtitle">
+                            بازی کن، امتیاز ویژه جمع کن و بهترین تجهیزات گیمینگ را با کدهای تخفیف شگفت‌انگیز خردیداری کن !
+                        </p>
+
+                        <!-- Immersive Progress Hud -->
+                        <div class="hero-hud-scaffold">
+                            <!-- Rank Badge and Circular Gauge -->
+                            <div class="hud-gauge-container">
+                                <div class="circular-progress-wrap">
+                                    <svg class="circular-progress" viewBox="0 0 100 100">
+                      <circle cx="50" cy="50" r="45" class="cir-bg"></circle>
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="45"
+                        class="cir-fill"
+                        id="cir-progress-fill"
+                        stroke-dasharray="282.7"
+                        stroke-dashoffset="282.7"
+                      ></circle>
+                    </svg>
+                                    <div class="circular-inner">
+                                        <span class="rank-avatar-emoji" id="cir-rank-badge">🎮</span
+                      >
+                    </div>
+                  </div>
+                  <div class="hud-gauge-text">
+                    <span class="stat-label">سطح مبارز:</span>
+                                        <div class="stat-val text-neon-blue" id="current-rank-display">
+                                            سرباز نوآموز 🎮
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- XP Bar Panel -->
+                                <div class="hud-xp-scaffold">
+                                    <div class="xp-details">
+                                        <div class="xp-indicator">
+                                            <span class="stat-label" id="hud-level-text" style="
+                          color: var(--secondary);
+                          font-weight: 800;
+                          font-size: 1.15rem;
+                          text-shadow: 0 0 8px rgba(255, 0, 110, 0.45);
+                        ">⭐ LEVEL 1</span
+                      >
+                      <span class="unit" style="margin-right: 8px">تجربه:</span>
+                                            <span id="level-xp-display" class="hud-score-val text-neon-pink">0</span
+                      >
+                      <span class="unit">/</span>
+                                            <span id="level-xp-needed" class="unit" style="color: var(--primary)">500</span
+                      >
+                    </div>
+                    <div class="xp-next-target">
+                      <span
+                        id="total-xp-display"
+                        class="xp-target-label"
+                        style="opacity: 0.85"
+                        >مجموع تجربه: ۰ XP</span
+                      >
+                    </div>
+                  </div>
+                  <div class="xp-progress-bar-bg">
+                    <div
+                      class="xp-progress-bar-fill"
+                      id="xp-progress-fill"
+                      style="
+                        transition: width 0.4s cubic-bezier(0.1, 0.8, 0.2, 1);
+                      "
+                    ></div>
+                  </div>
+                  <div class="xp-bounds font-mono">
+                    <span id="xp-min-val">0</span>
+                                            <span id="xp-max-val">500</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SECTION 2: PLAYER PROFILE CARD -->
+                        <div class="bento-panel player-profile-panel" id="player-profile-panel">
+                            <div class="panel-border-glow"></div>
+                            <div class="profile-header">
+                                <span class="profile-meta-tab">مشخصات پلیر</span>
+                                <div class="profile-status">
+                                    <span class="pulse-dot"></span>آنلاین
+                                </div>
+                            </div>
+
+                            <div class="profile-content">
+                                <!-- Animated Avatar Selector Trigger -->
+                                <div class="avatar-interactive-wrapper" id="avatar-cycle-btn" title="برای تغییر آواتار کلیک کنید!">
+                                    <div class="avatar-glow-ring"></div>
+                                    <div class="avatar-inner" id="avatar-display-emoji">🦊</div>
+                                    <div class="avatar-click-hint">تعویض آواتار 🔄</div>
+                                </div>
+
+                                <div class="profile-credentials">
+                                    <!-- Username Input (Editable) -->
+                                    <div class="profile-name-edit-wrap">
+                                        <input type="text" id="username-input-field" class="profile-name-input" value="گیمر سایبری" maxlength="15" title="نام خود را ویرایش کنید" />
+                                        <span class="edit-icon">✏️</span>
+                                    </div>
+                                    <span class="profile-tier-tag" id="profile-tier-display">سرباز نوآموز</span
+                >
+              </div>
+
+              <!-- Quick Stats Grid in Profile -->
+              <div
+                class="profile-stats-dashboard"
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(2, 1fr) !important;
+                  gap: 0.5rem !important;
+                "
+              >
+                <div
+                  class="p-stat-box"
+                  style="
+                    padding: 0.4rem !important;
+                    border-radius: 8px !important;
+                  "
+                >
+                  <span class="p-stat-lbl" style="font-size: 0.65rem !important"
+                    >سطح فعلی</span
+                  >
+                  <span
+                    class="p-stat-val text-neon-blue font-mono"
+                    id="profile-level"
+                    style="font-size: 0.82rem !important"
+                    >Level 1</span
+                  >
+                </div>
+                <div
+                  class="p-stat-box"
+                  style="
+                    padding: 0.4rem !important;
+                    border-radius: 8px !important;
+                  "
+                >
+                  <span class="p-stat-lbl" style="font-size: 0.65rem !important"
+                    >تجربه کل (XP)</span
+                  >
+                  <span
+                    class="p-stat-val text-neon-green font-mono"
+                    id="profile-total-xp"
+                    style="font-size: 0.82rem !important"
+                    >۰ XP</span
+                  >
+                </div>
+                <div
+                  class="p-stat-box"
+                  style="
+                    padding: 0.4rem !important;
+                    border-radius: 8px !important;
+                  "
+                >
+                  <span class="p-stat-lbl" style="font-size: 0.65rem !important"
+                    >بیشترین رده</span
+                  >
+                  <span
+                    class="p-stat-val text-neon-yellow font-mono"
+                    id="profile-highest-level"
+                    style="font-size: 0.82rem !important"
+                    >Level 1</span
+                  >
+                </div>
+                <div
+                  class="p-stat-box"
+                  style="
+                    padding: 0.4rem !important;
+                    border-radius: 8px !important;
+                  "
+                >
+                  <span class="p-stat-lbl" style="font-size: 0.65rem !important"
+                    >بازی‌های انجام شده</span
+                  >
+                  <span
+                    class="p-stat-val text-neon-cyan font-mono"
+                    id="profile-games-count"
+                    style="font-size: 0.82rem !important"
+                    >۰</span
+                  >
+                </div>
+                <div
+                  class="p-stat-box"
+                  style="
+                    padding: 0.4rem !important;
+                    border-radius: 8px !important;
+                  "
+                >
+                  <span class="p-stat-lbl" style="font-size: 0.65rem !important"
+                    >بهترین رکورد</span
+                  >
+                  <span
+                    class="p-stat-val text-neon-pink font-mono"
+                    id="profile-best-record"
+                    style="font-size: 0.82rem !important"
+                    >۰ XP</span
+                  >
+                </div>
+                <div
+                  class="p-stat-box"
+                  style="
+                    padding: 0.4rem !important;
+                    border-radius: 8px !important;
+                  "
+                >
+                  <span class="p-stat-lbl" style="font-size: 0.65rem !important"
+                    >میانگین امتیاز</span
+                  >
+                  <span
+                    class="p-stat-val text-neon-purple font-mono"
+                    id="profile-avg-score"
+                    style="font-size: 0.82rem !important"
+                    >۰ XP</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: LEVEL-BASED TIERED PROGRESSION -->
+        <section class="rank-system-section bento-panel" id="rank-system-panel">
+          <div class="panel-border-glow"></div>
+          <h3 class="section-title">🛡️ رتبه‌بندی جنگی تو چیه ؟</h3>
+
+          <div class="rank-levels-grid" id="rank-levels-grid">
+            <!-- Tier 1: Recruit -->
+            <div class="level-tier-card active-tier" id="rank-tier-recruit">
+              <div class="tier-glow"></div>
+              <div class="tier-header">
+                <span class="tier-badge">🎮</span>
+                                    <span class="tier-status-lbl" id="tier-status-recruit">فعال ●</span
+                >
+              </div>
+              <div class="tier-body">
+                <h4 class="tier-title text-neon-blue">
+                  سطح ۱-۲: نوآموز سایبری
+                </h4>
+                <p class="tier-xp-range font-mono">۰ تا ۱,۰۰۰ XP</p>
+                <p class="tier-desc">ورودی مبارزات و نبردهای آرکید</p>
+              </div>
+            </div>
+
+            <!-- Tier 2: Bronze -->
+            <div class="level-tier-card" id="rank-tier-bronze">
+              <div class="tier-glow"></div>
+              <div class="tier-header">
+                <span class="tier-badge">🛡️</span>
+                                    <span class="tier-status-lbl" id="tier-status-bronze">قفل 🔒</span
+                >
+              </div>
+              <div class="tier-body">
+                <h4 class="tier-title text-neon-pink">سطح ۳-۴: مبارز برنزی</h4>
+                <p class="tier-xp-range font-mono">۱,۰۰۰ تا ۳,۵۰۰ XP</p>
+                <p class="tier-desc">دریافت بار نخست کد تخفیف ۵٪ (BRONZE5)</p>
+              </div>
+            </div>
+
+            <!-- Tier 3: Silver -->
+            <div class="level-tier-card" id="rank-tier-silver">
+              <div class="tier-glow"></div>
+              <div class="tier-header">
+                <span class="tier-badge">⚔️</span>
+                                    <span class="tier-status-lbl" id="tier-status-silver">قفل 🔒</span
+                >
+              </div>
+              <div class="tier-body">
+                <h4 class="tier-title text-neon-purple">
+                  سطح ۵-۷: نخبه نقره‌ای
+                </h4>
+                <p class="tier-xp-range font-mono">۳,۵۰۰ تا ۱۰,۰۰۰ XP</p>
+                <p class="tier-desc">دریافت کد تخفیف دوم ۱۰٪ (SILVER10)</p>
+              </div>
+            </div>
+
+            <!-- Tier 4: Legendary -->
+            <div class="level-tier-card" id="rank-tier-legendary">
+              <div class="tier-glow"></div>
+              <div class="tier-header">
+                <span class="tier-badge">👑</span>
+                                    <span class="tier-status-lbl" id="tier-status-legendary">قفل 🔒</span
+                >
+              </div>
+              <div class="tier-body">
+                <h4 class="tier-title text-neon-yellow">
+                  سطح ۸+: افسانه طلایی
+                </h4>
+                <p class="tier-xp-range font-mono">۱۰,۰۰۰+ XP</p>
+                <p class="tier-desc">
+                  کدهای تخفیف طلایی ۱۵٪ و مگا ۲۵٪ (GOLD15, LEGEND25)
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: FEATURED GAMES (CENTER STAGE) -->
+        <section class="arena-section" id="featured-games-arena">
+          <h2 class="arena-title">🕹️ وقته بازیه !</h2>
+
+          <div class="featured-games-container">
+            <!-- GAME 1: Whac-A-Mole -->
+            <article class="featured-game-card card-cyan" id="lobby-game-whac">
+              <!-- Immersive 150px Interactive Illustration -->
+              <div class="game-artwork-wrapper">
+                <div class="artwork-pulse"></div>
+                <div class="cyber-mole-art">
+                  <div class="robo-antenna"></div>
+                  <div class="robo-eyes animate-pulse-light"></div>
+                  <div class="robo-metal-grill"></div>
+                </div>
+                <div class="artwork-decor-grid"></div>
+                <span class="difficulty-tag diff-easy" id="tag-diff-whac"
+                  >سختی: آسان 🟢</span
+                >
+              </div>
+
+              <div class="card-content-wrap">
+                <div class="card-meta">
+                  <span class="meta-label" id="meta-whac-timer"
+                    >⏱️ ۳۰ ثانیه</span
+                  >
+                  <span class="meta-label" id="meta-whac-points"
+                    >💎 ۱۰+ امتیاز ربات</span
+                  >
+                </div>
+                <h3 class="game-title">ربات‌کوب سایبری</h3>
+                <p class="game-description">
+                  سیستم‌های مرکزی با نفوذ ربات‌های خرابکار مختل شده‌اند. سریعاً
+                  آنها را خاموش کنید! هر ربات ۱۰+ امتیاز، ربات طلایی ۲۵+ امتیاز
+                  و برخورد با بمب سایبری پالس ۱۵- امتیاز جریمه دارد.
+                </p>
+
+                <div
+                  class="difficulty-picker-group"
+                  data-game-key="whac"
+                  id="diff-picker-whac"
+                >
+                  <span class="diff-picker-label">تنظیم درجه سختی:</span>
+                                    <div class="diff-segmented-control">
+                                        <button class="diff-segment-btn btn-easy active" data-difficulty="easy" id="diff-btn-whac-easy">
+                      🟢 آسان
+                    </button>
+                                        <button class="diff-segment-btn btn-medium" data-difficulty="medium" id="diff-btn-whac-medium">
+                      🟡 متوسط
+                    </button>
+                                        <button class="diff-segment-btn btn-hard" data-difficulty="hard" id="diff-btn-whac-hard">
+                      🔴 سخت
+                    </button>
+                                    </div>
+                                </div>
+
+                                <button class="lobby-btn premium-btnbtn btn-glow-cyan" data-launch-game="whac" id="btn-launch-whac">
+                  <span class="btn-primary-text">شروع عملیات ربات‌کوب</span>
+                  <span class="btn-glow-bar"></span>
+                </button>
+                            </div>
+                            </article>
+
+                            <!-- GAME 2: Mine Escape -->
+                            <article class="featured-game-card card-magenta" id="lobby-game-mines">
+                                <!-- Immersive 150px Interactive Illustration -->
+                                <div class="game-artwork-wrapper">
+                                    <div class="artwork-pulse"></div>
+                                    <div class="cyber-mine-art">
+                                        <div class="scanning-circle"></div>
+                                        <div class="mine-core-spark"></div>
+                                        <div class="radar-line animate-radar"></div>
+                                    </div>
+                                    <div class="artwork-decor-grid"></div>
+                                    <span class="difficulty-tag diff-medium" id="tag-diff-mines">سختی: متوسط 🟡</span
+                >
+              </div>
+
+              <div class="card-content-wrap">
+                <div class="card-meta">
+                  <span class="meta-label" id="meta-mines-timer"
+                    >⏱️ بی‌مرز زمان</span
+                  >
+                  <span class="meta-label" id="meta-mines-points"
+                    >💎 ۱۰ مین فعال</span
+                  >
+                </div>
+                <h3 class="game-title">فرار از میدان مین</h3>
+                <p class="game-description">
+                  شبکه‌ای آلوده به مگامین‌های فرکانسی پیش روی شماست. مسیر را
+                  بادقت اسکن کنید تا سکه‌های طلا را بیابید. هر سکه ۵۰+ امتیاز و
+                  هر فضای ایمن ۱۰+ امتیاز دارد. مراقب باشید!
+                </p>
+
+                <div
+                  class="difficulty-picker-group"
+                  data-game-key="mines"
+                  id="diff-picker-mines"
+                >
+                  <span class="diff-picker-label">تنظیم درجه سختی:</span>
+                                    <div class="diff-segmented-control">
+                                        <button class="diff-segment-btn btn-easy" data-difficulty="easy" id="diff-btn-mines-easy">
+                      🟢 آسان
+                    </button>
+                                        <button class="diff-segment-btn btn-medium active" data-difficulty="medium" id="diff-btn-mines-medium">
+                      🟡 متوسط
+                    </button>
+                                        <button class="diff-segment-btn btn-hard" data-difficulty="hard" id="diff-btn-mines-hard">
+                      🔴 سخت
+                    </button>
+                                    </div>
+                                </div>
+
+                                <button class="lobby-btn premium-btnbtn btn-glow-magenta" data-launch-game="mines" id="btn-launch-mines">
+                  <span class="btn-primary-text">شروع خروج شبکه‌ای</span>
+                  <span class="btn-glow-bar"></span>
+                </button>
+                        </div>
+                        </article>
+
+                        <!-- GAME 3: Memory Gears -->
+                        <article class="featured-game-card card-neon" id="lobby-game-memory">
+                            <!-- Immersive 150px Interactive Illustration -->
+                            <div class="game-artwork-wrapper">
+                                <div class="artwork-pulse"></div>
+                                <div class="cyber-memory-art">
+                                    <div class="spinning-gear-left">🖥️</div>
+                                    <div class="spinning-gear-right">⚡</div>
+                                    <div class="connection-nodes"></div>
+                                </div>
+                                <div class="artwork-decor-grid"></div>
+                                <span class="difficulty-tag diff-hard" id="tag-diff-memory">سختی: سخت 🔴</span
+                >
+              </div>
+
+              <div class="card-content-wrap">
+                <div class="card-meta">
+                  <span class="meta-label" id="meta-memory-timer"
+                    >⏱️ کارایی ۶۰ثانیه</span
+                  >
+                  <span class="meta-label" id="meta-memory-points"
+                    >💎 ۱۶ کارت فعال</span
+                  >
+                </div>
+                <h3 class="game-title">کارت و حافظه</h3>
+                <p class="game-description">
+                  قطعات سخت‌افزاری پیشرفته و لوازم گیمینگ شامل نمایشگرهای تاشو،
+                  موس صاعقه‌زن و صندلی عرش متلاشی شده‌اند. آنها را تطابق دهید!
+                  هر ترکیب ۵۰+ امتیاز و جفت‌های متوالی ۲۰+ دارد.
+                </p>
+
+                <div
+                  class="difficulty-picker-group"
+                  data-game-key="memory"
+                  id="diff-picker-memory"
+                >
+                  <span class="diff-picker-label">تنظیم درجه سختی:</span>
+                                <div class="diff-segmented-control">
+                                    <button class="diff-segment-btn btn-easy" data-difficulty="easy" id="diff-btn-memory-easy">
+                      🟢 آسان
+                    </button>
+                                    <button class="diff-segment-btn btn-medium" data-difficulty="medium" id="diff-btn-memory-medium">
+                      🟡 متوسط
+                    </button>
+                                    <button class="diff-segment-btn btn-hard active" data-difficulty="hard" id="diff-btn-memory-hard">
+                      🔴 سخت
+                    </button>
+                                </div>
+                            </div>
+
+                            <button class="lobby-btn premium-btnbtn btn-glow-neon" data-launch-game="memory" id="btn-launch-memory">
+                  <span class="btn-primary-text">شروع همگام‌ساز فرکانسی</span>
+                  <span class="btn-glow-bar"></span>
+                </button>
+                    </div>
+                    </article>
+                </div>
+                </section>
+
+                <!-- Columns 6 & 7: Daily Challenges, Achievements & Battle Pass Vault -->
+                <div class="lobby-lower-grid" id="lobby-lower-grid">
+                    <div class="lower-column-left">
+                        <!-- SECTION 5: DAILY CHALLENGES -->
+                        <div class="bento-panel daily-challenges-panel" id="daily-challenges-panel">
+                            <div class="panel-border-glow"></div>
+                            <h3 class="panel-section-title">
+                                🎯 ماموریت‌های عملیاتی روزانه (قراردادها)
+                            </h3>
+
+                            <div class="challenges-list">
+                                <!-- Challenge 1 -->
+                                <div class="challenge-item">
+                                    <div class="challenge-state">
+                                        <span class="ch-badge">👾</span>
+                                        <div class="ch-info">
+                                            <span class="ch-title">غیرفعال‌سازی ۳۰ ربات سایبری</span>
+                                            <span class="ch-reward">جایزه: ۵۰+ امتیاز مسابقه</span>
+                                        </div>
+                                    </div>
+                                    <div class="ch-progress-group">
+                                        <div class="ch-progress-bar">
+                                            <div class="ch-progress-fill bg-cyan" id="daily-whac-fill" style="width: 0%"></div>
+                                        </div>
+                                        <span class="ch-progress-val font-mono" id="daily-whac-text">۰ / ۳۰</span
+                    >
+                  </div>
+                </div>
+
+                <!-- Challenge 2 -->
+                <div class="challenge-item">
+                  <div class="challenge-state">
+                    <span class="ch-badge">🪙</span>
+                                        <div class="ch-info">
+                                            <span class="ch-title">خروج امن و یافتن ۱۰ سکه طلا</span>
+                                            <span class="ch-reward">جایزه: ۱۰۰+ امتیاز فرار</span>
+                                        </div>
+                                    </div>
+                                    <div class="ch-progress-group">
+                                        <div class="ch-progress-bar">
+                                            <div class="ch-progress-fill bg-magenta" id="daily-mines-fill" style="width: 0%"></div>
+                                        </div>
+                                        <span class="ch-progress-val font-mono" id="daily-mines-text">۰ / ۱۰</span
+                    >
+                  </div>
+                </div>
+
+                <!-- Challenge 3 -->
+                <div class="challenge-item">
+                  <div class="challenge-state">
+                    <span class="ch-badge">🧠</span>
+                                        <div class="ch-info">
+                                            <span class="ch-title">تکمیل همگام‌ساز بدون شکست</span>
+                                            <span class="ch-reward">جایزه: ۱۵۰+ امتیاز مگا</span>
+                                        </div>
+                                    </div>
+                                    <div class="ch-progress-group">
+                                        <div class="ch-progress-bar">
+                                            <div class="ch-progress-fill bg-neon" id="daily-memory-fill" style="width: 0%"></div>
+                                        </div>
+                                        <span class="ch-progress-val font-mono" id="daily-memory-text">۰ / ۱</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 6: ACHIEVEMENTS BADGE GRID -->
+            <div class="bento-panel achievements-panel" id="achievements-panel">
+              <div class="panel-border-glow"></div>
+              <h3 class="panel-section-title">
+                🥇 نشان‌های افتخار و مدال‌های جنگی
+              </h3>
+
+              <div class="achievements-badge-grid">
+                <!-- Achievement 1 -->
+                <div class="ach-badge-card locked" id="ach-badge-first">
+                  <div class="ach-icon-ring">🔥</div>
+                  <div class="ach-meta">
+                    <span class="ach-title">اولین پیروزی</span>
+                                        <span class="ach-desc">با انجام اولین مسابقه آرکید به دست می‌آید</span
+                    >
+                  </div>
+                  <span class="ach-unlock-status" id="ach-lbl-first"
+                    >قفل 🔒</span
+                  >
+                </div>
+
+                <!-- Achievement 2 -->
+                <div class="ach-badge-card locked" id="ach-badge-speed">
+                  <div class="ach-icon-ring">⚡</div>
+                  <div class="ach-meta">
+                    <span class="ach-title">مهاجم برقی</span>
+                                        <span class="ach-desc">کسب امتیاز بالای ۱۵۰ در یک بازی</span
+                    >
+                  </div>
+                  <span class="ach-unlock-status" id="ach-lbl-speed"
+                    >قفل 🔒</span
+                  >
+                </div>
+
+                <!-- Achievement 3 -->
+                <div class="ach-badge-card locked" id="ach-badge-mines">
+                  <div class="ach-icon-ring">💣</div>
+                  <div class="ach-meta">
+                    <span class="ach-title">استاد مین</span>
+                                        <span class="ach-desc">اسکن موفق و دریافت بیش از ۲۰۰ امتیاز در مین</span
+                    >
+                  </div>
+                  <span class="ach-unlock-status" id="ach-lbl-mines"
+                    >قفل 🔒</span
+                  >
+                </div>
+
+                <!-- Achievement 4 -->
+                <div class="ach-badge-card locked" id="ach-badge-memory">
+                  <div class="ach-icon-ring">🧠</div>
+                  <div class="ach-meta">
+                    <span class="ach-title">سلطان حافظه</span>
+                                        <span class="ach-desc">تکمیل پیروزمندانه بازی همگام‌سازی جفت کارتها</span
+                    >
+                  </div>
+                  <span class="ach-unlock-status" id="ach-lbl-memory"
+                    >قفل 🔒</span
+                  >
+                </div>
+
+                <!-- Achievement 5 -->
+                <div class="ach-badge-card locked" id="ach-badge-hunter">
+                  <div class="ach-icon-ring">👾</div>
+                  <div class="ach-meta">
+                    <span class="ach-title">شکارچی سایبری</span>
+                                        <span class="ach-desc">شکست ۱۰۰ ربات یا دشمن خرابکار در بازی ربات‌کوب</span
+                    >
+                  </div>
+                  <span class="ach-unlock-status" id="ach-lbl-hunter"
+                    >قفل 🔒</span
+                  >
+                </div>
+
+                <!-- Achievement 6 -->
+                <div class="ach-badge-card locked" id="ach-badge-combo">
+                  <div class="ach-icon-ring">🔥</div>
+                  <div class="ach-meta">
+                    <span class="ach-title">استاد کمبو</span>
+                                        <span class="ach-desc">رسیدن به ضریب کمبوی خارق‌العاده x10</span
+                    >
+                  </div>
+                  <span class="ach-unlock-status" id="ach-lbl-combo"
+                    >قفل 🔒</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lower-column-right">
+            <!-- SECTION 7: BATTLE PASS REWARDS VAULT -->
+            <div class="bento-panel rewards-vault-panel" id="rewards-section">
+              <div class="panel-border-glow"></div>
+              <div class="vault-header">
+                <span class="vault-label">بتل پس بورد</span>
+                                        <h3 class="panel-section-title">🎁 صندوقچه جوایز و بتل پس</h3>
+                                    </div>
+
+                                    <div class="battlepass-rewards-list">
+                                        <!-- Tier 1: Bronze Pass -->
+                                        <div class="bp-ticket-card locked-pass" id="ticket-bronze">
+                                            <div class="bp-ticket-glowing"></div>
+                                            <div class="ticket-scaffold">
+                                                <div class="ticket-graphic glow-bronze">🛡️</div>
+                                                <div class="ticket-info">
+                                                    <div class="ticket-tier">سطح ۲ // بتل پس برنز</div>
+                                                    <h4 class="ticket-name">کد تخفیف ۵ درصدی</h4>
+                                                    <p class="ticket-criteria font-mono">
+                                                        تولید در: Level 2 (۵۰۰ XP)
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <button class="ticket-copy-btn locked-btn" data-code="BRONZE5" id="btn-copy-bronze">
+                    قفل 🔒
+                  </button>
+                                        </div>
+
+                                        <!-- Tier 2: Silver Pass -->
+                                        <div class="bp-ticket-card locked-pass" id="ticket-silver">
+                                            <div class="bp-ticket-glowing"></div>
+                                            <div class="ticket-scaffold">
+                                                <div class="ticket-graphic glow-silver">⚔️</div>
+                                                <div class="ticket-info">
+                                                    <div class="ticket-tier">سطح ۴ // بتل پس نقره</div>
+                                                    <h4 class="ticket-name">کد تخفیف ۱۰ درصدی</h4>
+                                                    <p class="ticket-criteria font-mono">
+                                                        تولید در: Level 4 (۲,۰۰۰ XP)
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <button class="ticket-copy-btn locked-btn" data-code="SILVER10" id="btn-copy-silver">
+                    قفل 🔒
+                  </button>
+                                        </div>
+
+                                        <!-- Tier 3: Legendary Gold Pass -->
+                                        <div class="bp-ticket-card locked-pass" id="ticket-gold">
+                                            <div class="bp-ticket-glowing"></div>
+                                            <div class="ticket-scaffold">
+                                                <div class="ticket-graphic glow-gold">👑</div>
+                                                <div class="ticket-info">
+                                                    <div class="ticket-tier">سطح ۶ // بتل پس طلا</div>
+                                                    <h4 class="ticket-name">کد تخفیف ۱۵ درصدی</h4>
+                                                    <p class="ticket-criteria font-mono">
+                                                        تولید در: Level 6 (۵,۰۰۰ XP)
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <button class="ticket-copy-btn locked-btn" data-code="GOLD15" id="btn-copy-gold">
+                    قفل 🔒
+                  </button>
+                                        </div>
+
+                                        <!-- Tier 4: Legendary Diamond Pass -->
+                                        <div class="bp-ticket-card locked-pass" id="ticket-legend">
+                                            <div class="bp-ticket-glowing"></div>
+                                            <div class="ticket-scaffold">
+                                                <div class="ticket-graphic glow-legend">💎</div>
+                                                <div class="ticket-info">
+                                                    <div class="ticket-tier">
+                                                        سطح ۸ // بتل پس افسانه‌ای مگا
+                                                    </div>
+                                                    <h4 class="ticket-name">کد تخفیف ۲۵ درصدی</h4>
+                                                    <p class="ticket-criteria font-mono">
+                                                        تولید در: Level 8 (۱۰,۰۰۰ XP)
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <button class="ticket-copy-btn locked-btn" data-code="LEGEND25" id="btn-copy-legend">
+                    قفل 🔒
+                  </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- SECTION 8: FULL PERFORMANCE STATISTICS -->
+                                <div class="bento-panel global-stats-panel" id="global-stats-panel">
+                                    <div class="panel-border-glow"></div>
+                                    <h3 class="panel-section-title">
+                                        📊 دیتابیس عملکرد زنده تاکتیکال
+                                    </h3>
+
+                                    <div class="stats-data-grid">
+                                        <div class="stat-mini-pill">
+                                            <span class="mini-lbl">مجموع مسابقات</span>
+                                            <span class="mini-val text-neon-blue font-mono" id="stats-total-games">۰</span
+                  >
+                </div>
+
+                <div class="stat-mini-pill">
+                  <span class="mini-lbl">بیشترین رکورد بازی</span>
+                                            <span class="mini-val text-neon-pink font-mono" id="stats-best-score">۰ XP</span
+                  >
+                </div>
+
+                <div class="stat-mini-pill">
+                  <span class="mini-lbl">مجموع زنده امتیازات</span>
+                                            <span class="mini-val text-neon-cyan font-mono" id="stats-avg-score">۰ XP</span
+                  >
+                </div>
+
+                <div class="stat-mini-pill">
+                  <span class="mini-lbl">رکوردر ربات‌کوب</span>
+                                            <span class="mini-val text-neon-yellow font-mono" id="stats-whac-high">۰ XP</span
+                  >
+                </div>
+
+                <div class="stat-mini-pill">
+                  <span class="mini-lbl">رکوردر میدان مین</span>
+                                            <span class="mini-val text-neon-green font-mono" id="stats-mines-high">۰ XP</span
+                  >
+                </div>
+
+                <div class="stat-mini-pill">
+                  <span class="mini-lbl">رکوردر کارت و حافظه</span>
+                                            <span class="mini-val text-neon-purple font-mono" id="stats-memory-high">۰ XP</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Active Arcade Game Page Container (Hidden by default) -->
+      <section class="arcade-view-section" id="arcade-view">
+        <div class="arcade-back-bar">
+          <button class="back-lobby-btn" id="back-lobby-btn">
+            ➔ بازگشت به صفحه اصلی
+          </button>
+          <div class="arcade-game-meta" id="arcade-game-title">
+            نبرد در جریان است
+          </div>
+        </div>
+
+        <div class="arcade-display-panel" id="arcade-game-container">
+          <!-- Active game components are injected here by app.js -->
+        </div>
+      </section>
+
+      <!-- Page copyright & stats reset actions footer -->
+      <footer class="app-footer"></footer>
+
+      <!-- Floating Gifting Claim Modal overlay -->
+      <div class="glowing-modal-container" id="glowing-modal-container">
+        <div class="glowing-modal" id="glowing-modal">
+          <div class="modal-confetti" id="modal-confetti">🏆</div>
+          <h3 class="modal-title" id="modal-title">قفل سطح جوایز باز شد!</h3>
+          <p class="modal-desc" id="modal-desc"></p>
+
+          <div class="modal-coupon-display">
+            <span class="modal-coupon-code" id="modal-coupon-code">CODE</span>
+                                            <button class="modal-coupon-btn" id="modal-coupon-btn">
+              کپی کد تخفیف 📋
+            </button>
+                                        </div>
+
+                                        <button class="modal-dismiss-btn" id="modal-dismiss-btn">
+            اکنون نه، ادامه بازی
+          </button>
+                                    </div>
+                                </div>
+
+                                <!-- Dedicated Level Up Modal overlay -->
+                                <div class="glowing-modal-container" id="level-modal-container">
+                                    <div class="glowing-modal level-up-modal" id="level-modal">
+                                        <div class="modal-confetti">⭐</div>
+                                        <h2 class="modal-title text-neon-yellow" style="
+              font-size: 2rem;
+              font-weight: 900;
+              color: var(--warning);
+              margin-bottom: 0.5rem;
+              text-shadow: 0 0 15px var(--warning-glow);
+            ">
+                                            🎉 LEVEL UP!
+                                        </h2>
+                                        <p class="level-modal-congrats" style="
+              font-size: 1.15rem;
+              font-weight: 700;
+              color: #fff;
+              margin-bottom: 0.5rem;
+            ">
+                                            تبریک فراوان!
+                                        </p>
+                                        <p class="modal-desc" style="
+              font-size: 0.88rem;
+              opacity: 0.8;
+              line-height: 1.6;
+              margin-bottom: 1.25rem;
+            ">
+                                            شما با کسب امتیاز لازم، سطح عملکرد خود را با افتخار در بازی شایستگان سایبری بالابردید.
+                                        </p>
+
+                                        <div class="decor-level-shield" style="
+              background: rgba(255, 179, 0, 0.08);
+              border: 2px dashed rgba(255, 179, 0, 0.3);
+              border-radius: 12px;
+              padding: 1rem;
+              margin-bottom: 1.5rem;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              width: 100%;
+            ">
+                                            <span class="level-shield-label" style="
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                opacity: 0.7;
+              ">سطح جدید شما:</span
+            >
+            <span
+              class="level-shield-num"
+              id="level-modal-num"
+              style="
+                font-size: 2.25rem;
+                font-weight: 900;
+                color: var(--warning);
+                text-shadow: 0 0 12px var(--warning-glow);
+                font-family: var(--font-mono);
+                margin-top: 4px;
+              "
+              >Level 2</span
+            >
+          </div>
+
+          <button
+            class="modal-dismiss-btn"
+            id="level-modal-dismiss-btn"
+            style="
+              background: linear-gradient(135deg, var(--warning), #ff6f00);
+              box-shadow: 0 4px 15px rgba(255, 179, 0, 0.3);
+              border: none;
+              padding: 0.8rem 1.8rem;
+              border-radius: 12px;
+              font-weight: 700;
+              color: #05051a;
+              width: 100%;
+              cursor: pointer;
+              transition: all 0.2s;
+            "
+          >
+            دمت گرم! بزن بریم 🚀
+          </button>
+        </div>
+      </div>
+
+      <!-- Floating Sound Settings Button & Popover (MODERN POPUP) -->
+      <div class="floating-sound-container" id="floating-sound-container">
+        <button
+          class="floating-sound-trigger"
+          id="floating-sound-trigger"
+          title="تنظیمات صدا"
+        >
+          <span class="trigger-icon">🔊</span>
+                                            </button>
+                                            <div class="floating-sound-popover bento-panel" id="floating-sound-popover">
+                                                <div class="panel-border-glow"></div>
+                                                <h4 class="settings-title" style="
+              font-size: 0.88rem;
+              font-weight: 800;
+              color: #fff;
+              margin-bottom: 0.75rem;
+              display: flex;
+              align-items: center;
+              gap: 6px;
+              border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+              padding-bottom: 0.5rem;
+              text-align: right;
+              direction: rtl;
+            ">
+                                                    🔊 تنظیمات صوتی
+                                                </h4>
+
+                                                <div class="sound-control-row" style="
+              margin-bottom: 0.6rem;
+              display: flex;
+              flex-direction: column;
+              gap: 4px;
+              text-align: right;
+              direction: rtl;
+            ">
+                                                    <div style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.75rem;
+                opacity: 0.85;
+              ">
+                                                        <span>صدای کل (Master):</span>
+                                                        <span class="volume-num" id="val-master" style="
+                  color: var(--secondary);
+                  font-family: var(--font-mono);
+                  font-weight: 700;
+                ">۵۰٪</span
+              >
+            </div>
+            <input
+              type="range"
+              id="volume-master"
+              class="volume-slider"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.5"
+              style="
+                width: 100%;
+                accent-color: var(--secondary);
+                height: 5px;
+                cursor: pointer;
+              "
+            />
+          </div>
+
+          <div
+            class="sound-control-row"
+            style="
+              margin-bottom: 0.6rem;
+              display: flex;
+              flex-direction: column;
+              gap: 4px;
+              text-align: right;
+              direction: rtl;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.75rem;
+                opacity: 0.85;
+              "
+            >
+              <span>موسیقی زمینه (Music):</span>
+                                                        <span class="volume-num" id="val-music" style="
+                  color: var(--cyan);
+                  font-family: var(--font-mono);
+                  font-weight: 700;
+                ">۴۰٪</span
+              >
+            </div>
+            <input
+              type="range"
+              id="volume-music"
+              class="volume-slider"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.4"
+              style="
+                width: 100%;
+                accent-color: var(--cyan);
+                height: 5px;
+                cursor: pointer;
+              "
+            />
+          </div>
+
+          <div
+            class="sound-control-row"
+            style="
+              margin-bottom: 0.8rem;
+              display: flex;
+              flex-direction: column;
+              gap: 4px;
+              text-align: right;
+              direction: rtl;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.75rem;
+                opacity: 0.85;
+              "
+            >
+              <span>جلوه‌های ویژه (SFX):</span>
+                                                        <span class="volume-num" id="val-effects" style="
+                  color: var(--success);
+                  font-family: var(--font-mono);
+                  font-weight: 700;
+                ">۶۰٪</span
+              >
+            </div>
+            <input
+              type="range"
+              id="volume-effects"
+              class="volume-slider"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.6"
+              style="
+                width: 100%;
+                accent-color: var(--success);
+                height: 5px;
+                cursor: pointer;
+              "
+            />
+          </div>
+
+          <button
+            class="btn-sound-mute"
+            id="btn-sound-mute"
+            style="
+              width: 100%;
+              background: rgba(255, 0, 110, 0.12);
+              border: 1px solid rgba(255, 0, 110, 0.3);
+              color: var(--secondary);
+              padding: 0.45rem;
+              border-radius: 8px;
+              cursor: pointer;
+              text-align: center;
+              font-size: 0.78rem;
+              transition: all 0.25s;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 6px;
+              font-weight: 700;
+              direction: rtl;
+            "
+          >
+            <span class="mute-icon" id="mute-icon-sym">🔊</span>
+                                                        <span class="mute-text" id="mute-text-str">قطع افکت‌ها و موسیقی</span
+            >
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Application Script Logic -->
+    <script src="js/combined.js"></script>
+    <script>
+      const savedTheme = localStorage.getItem("theme") || "dark-mode";
+      
+      document.addEventListener("DOMContentLoaded", () => {
+          document.body.classList.remove("dark-mode", "light-mode");
+          document.body.classList.add(savedTheme);
+      });
+      </script>
+  </body>
+</html>

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="./style/headerStyle.css" />
+    <link rel="stylesheet" href="./style/indexStyle.css" />
+    <link rel="stylesheet" href="./style/floatBtn.css" />
+
+    <title>GameShop</title>
+    <style>
+        .gaming-float-btn {
+            position: fixed;
+            right: 24px;
+            top: 90%;
+            transform: translateY(-50%);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            width: 78px;
+            height: 78px;
+            overflow: hidden;
+            text-decoration: none;
+            direction: rtl;
+            background: rgba(29, 2, 41, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.409);
+            border-radius: 100px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+            transition: all 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        
+        .gaming-float-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient( 135deg, rgba(124, 58, 237, 0.35), rgba(59, 130, 246, 0.15), rgba(6, 182, 212, 0.25));
+            opacity: 0;
+            transition: 0.4s;
+        }
+        
+        .gaming-float-btn:hover {
+            width: 310px;
+            border-color: rgba(255, 255, 255, 0.678);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(59, 130, 246, 0.12), 0 0 70px rgba(124, 58, 237, 0.18);
+        }
+        
+        .gaming-float-btn:hover::before {
+            opacity: 1;
+        }
+        
+        .gaming-icon {
+            min-width: 78px;
+            height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            font-size: 32px;
+            background: linear-gradient(145deg, #7c3aed, #4f46e5, #2563eb);
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.45);
+            transition: 0.4s;
+        }
+        
+        .gaming-float-btn:hover .gaming-icon {
+            transform: rotate(-8deg) scale(1.06);
+        }
+        
+        .online-dot {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #a90f579c;
+            border: 2px solid #fff;
+            box-shadow: 0 0 12px rgba(197, 34, 181, 0.8);
+        }
+        
+        .online-dot::after {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 1px solid rgba(197, 34, 140, 0.5);
+            animation: ripple 2s infinite;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0.6);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+        
+        .gaming-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 0;
+            opacity: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            transition: 0.35s ease;
+            margin-right: 18px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .gaming-float-btn:hover .gaming-content {
+            width: 190px;
+            opacity: 1;
+        }
+        
+        .gaming-title {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+        
+        .gaming-subtitle {
+            margin-top: 4px;
+            color: #9c9cbd;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        .gaming-float-btn::after {
+            content: "";
+            position: absolute;
+            top: -150%;
+            left: -80%;
+            width: 60px;
+            height: 350%;
+            background: rgba(133, 40, 220, 0.562);
+            transform: rotate(25deg);
+            transition: 0.8s;
+        }
+        
+        .gaming-float-btn:hover::after {
+            left: 120%;
+        }
+        
+        @media (max-width: 768px) {
+            .gaming-float-btn {
+                right: 15px;
+                bottom: 20px;
+                top: auto;
+                transform: none;
+                width: 68px;
+                height: 68px;
+            }
+            .gaming-icon {
+                min-width: 68px;
+                height: 68px;
+                font-size: 28px;
+            }
+            .gaming-float-btn:hover {
+                width: 260px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========== دکمه شناور بازی ========== -->
+    <a href="./gamepage.html" class="gaming-float-btn">
+        <div class="gaming-icon">
+            🎮
+            <span class="online-dot"></span>
+        </div>
+
+        <div class="gaming-content">
+            <span class="gaming-subtitle">شروع بازی 🚀</span>
+            <span class="gaming-subtitle"> توی سرزمین بازی جایزه و تخفیف بگیر ! </span>
+        </div>
+    </a>
+
+    <!-- ========== SITE HEADER START ========== -->
+    <!-- ========== HEADER ========== -->
+    <header class="header" dir="rtl">
+
+        <!-- لوگو -->
+        <a href="./index.html" class="logo">
+            <img src="images/Asset 4.png" class="hlogo" alt="گیم لند">
+        </a>
+
+        <!-- ناوبار دسکتاپ -->
+        <nav class="navbar">
+            <a href="./index.html">صفحه اصلی</a>
+            <a href="./accesories.html">محصولات</a>
+            <a href="./aboutus.html">درباره ما</a>
+            <a href="./contactus.html">ارتباط با ما</a>
+        </nav>
+
+        <!-- آیکون‌ها -->
+        <div class="iicon">
+
+            <!-- تاگل تم (دسکتاپ) -->
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم">
+                <svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="4.5"/>
+                    <line x1="12" y1="2" x2="12" y2="4"/>
+                    <line x1="12" y1="20" x2="12" y2="22"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="2" y1="12" x2="4" y2="12"/>
+                    <line x1="20" y1="12" x2="22" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <span class="toggle-ball"></span>
+                <svg class="moon" width="14" height="14" viewBox="0 0 24 24"
+                     fill="currentColor" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+
+            <div class="header-divider"></div>
+
+            <!-- جستجو -->
+            <button type="button" class="icon-btn" id="search-btn" aria-label="جستجو">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </button>
+
+            <!-- سبد خرید -->
+            <button type="button" class="icon-btn" id="cart-btn" aria-label="سبد خرید">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 01-8 0"/>
+                </svg>
+                <span id="cart-count">0</span>
+            </button>
+
+            <!-- کاربر -->
+            <button type="button" class="icon-btn" id="login-btn" aria-label="ورود">
+                <svg viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="2.2">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+            </button>
+
+            <!-- علاقه‌مندی -->
+            <button type="button" class="icon-btn" id="fav-btn" aria-label="علاقه‌مندی‌ها">
+                <svg viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.5">
+                    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                </svg>
+                <span id="fav-count">0</span>
+            </button>
+
+            <!-- همبرگر موبایل -->
+            <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="منو">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <!-- فرم جستجو -->
+        <form class="search-form" id="searchForm" onsubmit="return false">
+            <input type="search" placeholder="جستجو کنید..." aria-label="جستجو">
+            <button type="submit" class="search-submit">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </button>
+        </form>
+
+        <!-- باکس لاگین -->
+        <div class="login-form" id="loginBox">
+            <h3>ورود یا ثبت نام</h3>
+            <a href="./login.html" class="login-btn-link">ورود</a>
+            <a href="./register.html" class="login-btn-link">ثبت نام</a>
+        </div>
+
+    </header>
+
+    <div class="header-spacer"></div>
+
+    <!-- ========== سبد خرید کشویی ========== -->
+    <div id="cart-panel">
+        <div id="cart-header">
+            <h2>سبد خرید شما</h2>
+            <button id="close-cart">✕</button>
+        </div>
+        <div id="cart-items"></div>
+        <div id="cart-footer">
+            <div id="cart-total">مجموع: ۰ تومان</div>
+            <button id="view-cart">مشاهده سبد خرید</button>
+            <button id="checkout-btn">تسویه حساب</button>
+        </div>
+    </div>
+
+    <!-- ========== OVERLAY ========== -->
+    <div class="menu-overlay" id="menu-overlay"></div>
+
+    <!-- ========== SIDE MENU ========== -->
+    <nav class="side-menu" id="side-menu">
+        <div class="side-menu-top">
+            <button class="close-menu-btn" id="close-menu-btn">&times;</button>
+            <button type="button" class="theme-toggle-mobile" id="themeToggleMobile" aria-label="تغییر تم">
+                <svg class="sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="4.5"/>
+                    <line x1="12" y1="2" x2="12" y2="4"/>
+                    <line x1="12" y1="20" x2="12" y2="22"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="2" y1="12" x2="4" y2="12"/>
+                    <line x1="20" y1="12" x2="22" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <span class="toggle-ball"></span>
+                <svg class="moon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+        <a href="./index.html">صفحه اصلی</a>
+        <a href="./accesories.html">محصولات</a>
+        <a href="./aboutus.html">درباره ما</a>
+        <a href="./contactus.html">ارتباط با ما</a>
+    </nav>
+    <!-- ========== SITE HEADER END ========== -->
+
+    <!-- Homepage Section -->
+    <section class="home">
+        <div class="slider">
+
+            <div class="slides">
+                <div class="slide" style="background-image:url('images/slide5.jpg')">
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <h2>به دنیای بازی‌ها خوش اومدی</h2>
+                        <p>برترین بازی‌ها، بهترین قیمت‌ها، تحویل فوری</p>
+                        <a href="./accesories.html" class="btn">خرید</a>
+                    </div>
+                </div>
+
+                <div class="slide" style="background-image:url('images/slide4.jpg')">
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <h2>مثل حرفه‌ای‌ها بازی کن</h2>
+                        <p>اکانت‌های قانونی، پشتیبانی ۲۴ ساعته، دسترسی کامل، بدون دردسر</p>
+                        <a href="./accesories.html" class="btn">خرید</a>
+                    </div>
+                </div>
+
+                <div class="slide" style="background-image:url('images/slide3.png')">
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <h2>دنیای گیمینگ خودت رو بساز</h2>
+                        <p> هر چیزی که نیاز داری همینجاست FIFA تا GTA از</p>
+                        <a href="./accesories.html" class="btn">خرید</a>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="prev" aria-label="Previous">&#10094;</button>
+            <button type="button" class="next" aria-label="Next">&#10095;</button>
+            <div class="dots" aria-label="Pagination"></div>
+        </div>
+    </section>
+
+
+    <br><br><br><br><br>
+
+
+    <!-- Section afterbanner -->
+    <section class="services">
+
+        <div>
+            <img src="./images/cccccc.png" class="section-image" />
+        </div>
+
+        <div class="section-text" dir="rtl">
+
+            <h3 class="gaming-title">تجربه‌ای متفاوت از دنیای گیم</h3>
+
+            <p class="gaming-text" style="color: #74757a;">
+
+                با جدیدترین بازی‌ها و تجهیزات حرفه‌ای، دنیایی از هیجان و سرگرمی رو تجربه کن. اینجا همه چیز برای گیمرها آماده شده؛ از خرید سریع و امن گرفته تا بهترین پشتیبانی و قیمت‌های فوق‌العاده.
+
+            </p>
+
+            <div class="section-links">
+                <a href="./contactus.html" class="first-button">تماس با ما</a>
+
+                <a href="#" class="second-button">
+                بیشتر بدانید
+            </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <br><br>
+
+    <!-- banner1-->
+
+    <img id="bbn" src="images/LastOfUs.PNG" width="90%" style="cursor: pointer;" onclick="window.location.href='TheLastofus.html'">
+    <br><br><br><br><br>
+
+
+
+
+
+    <!-- Section4 -->
+
+    <h1 class="titr1" style="color:#A961D9; text-align: center;">جدیدترین مقالات</h1>
+    <br>
+    <div class="cards" dir="rtl">
+        <div class="card">
+            <img src="images/fortnite111.jpg" class=" card-image">
+            <div class="cardcont">
+                <h2 style="font-size: 20px; color: #ffff;">فورتنایت</h2>
+                <p style="margin-top: 30px; margin-left: 20px; margin-right: 20px; margin-bottom: 40px; font-size: 14px;">
+                    با آپدیت‌های جدید فورتنایت، وارد نبردهایی هیجان‌انگیز و دنیایی پر از اسکین‌های جذاب شو... </p>
+            </div>
+            <div class="btn3">
+
+                <a href="./Fortnite.html"><button class="btns">ادامه مطلب</button></a>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <img src="images/watchdog111.jpg" class=" card-image">
+            <div class="cardcont">
+                <h2 style="font-size: 20px; color: #ffff">واچ داگز®</h2>
+                <p style="margin-top: 30px; margin-left: 20px; margin-right: 20px; margin-bottom: 40px; font-size: 14px;"> در دنیای هکری و پر رمز و راز Watch Dogs کنترل همه چیز را در دست بگیر...</p>
+            </div>
+            <div class="btn3">
+                <a href="./watchdogs.html"><button class="btns">ادامه مطلب</button></a>
+            </div>
+        </div>
+
+
+
+        <div class="card">
+            <img src="images/nba111.jpg" class=" card-image">
+            <div class="cardcont">
+                <h2 style="font-size: 20px; color: #ffff">NBA 2K24 کوبی برایانت</h2>
+                <p style="margin-top: 30px; margin-left: 20px; margin-right: 20px; margin-bottom: 40px; font-size: 14px;"> حس واقعی بسکتبال حرفه‌ای را با NBA 2K24 و یادبود افسانه‌ای کوبی برایانت تجربه کن...</p>
+            </div>
+            <div class="btn3">
+                <a href="./NBA.html"><button class="btns">ادامه مطلب</button></a>
+            </div>
+        </div>
+    </div>
+    <br><br><br><br><br>
+
+    <!-- Section bb -->
+    <div class="mainbb">
+        <div class="bb">
+            <img class="bbimg" src="images/gaming1.png" alt="gaming banner 1">
+            <a href="./accesories.html" class="btnbb">مشاهده بیشتر</a>
+        </div>
+        <div class="bb">
+            <img class="bbimg" src="images/gaming2.png" alt="gaming banner 2">
+            <a href="./accesories.html" class="btnbb">مشاهده بیشتر</a>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- Section5 -->
+    <h1 class="titr1" style="color:#674BD2; text-align: center;">آخرین اخبار</h1>
+    <br>
+    <div class="cards" dir="rtl">
+        <div class="card">
+            <img src="images/spiderman111.jpeg" class=" card-image">
+            <div class="cardcont">
+                <h2 style="font-size: 20px; color: #ffff;">دستکش‌های مرد عنکبوتی با قابلیت شلیک تار حالا واقعی شدند</h2>
+                <p style="margin-top: 30px; margin-left: 20px; margin-right: 20px; margin-bottom: 40px; font-size: 14px;">
+                    طرفداران اسپایدرمن حالا می‌توانند حس واقعی پرتاب تار را تجربه کنند... </p>
+            </div>
+            <div class="btn3">
+                <a href="./spiderman.html"><button class="btns">ادامه مطلب</button></a>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <img src="images/helldivers111.jpg" class=" card-image">
+            <div class="cardcont">
+                <h2 style="font-size: 20px; color: #ffff">هل‌دایورز ۲ دوباره ورود اجباری PSN را برای کاربران PC فعال کرد</h2>
+                <p style="margin-top: 30px; margin-left: 20px; margin-right: 20px; margin-bottom: 40px; font-size: 14px;"> این تصمیم جدید باعث نارضایتی کاربران و ثبت نقدهای منفی زیادی شده است...</p>
+            </div>
+            <div class="btn3">
+                <a href="./Helldivers.html"><button class="btns">ادامه مطلب</button></a>
+            </div>
+        </div>
+
+
+
+        <div class="card">
+            <img src="images/mortal111.jpg" class=" card-image">
+            <div class="cardcont">
+                <h2 style="font-size: 20px; color: #ffff">مورتال کامبت ۱ فیتالیتی‌ها و صدای هوم‌لندر را نمایش داد</h2>
+                <p style="margin-top: 30px; margin-left: 20px; margin-right: 20px; margin-bottom: 40px; font-size: 14px;"> هوم‌لندر با فیتالیتی‌های خشن و صداگذاری رسمی به Mortal Kombat 1 اضافه شد...</p>
+            </div>
+            <div class="btn3">
+                <a href="./mortalcombat.html"><button class="btns">ادامه مطلب</button></a>
+            </div>
+        </div>
+    </div>
+    <br><br><br><br><br>
+
+    <!-- ========== FOOTER ========== -->
+    <footer dir="rtl">
+        <div class="row">
+            <div class="col">
+                <img src="images/logo6.png" class="flogo" alt="Game Shop Logo">
+                <p>فروشگاه بازی ارائه‌دهنده انواع کنسول‌های بازی، بازی‌های PS4 و PS5 و سایر لوازم جانبی</p>
+            </div>
+            <div class="col">
+                <h3>دسترسی سریع</h3>
+                <ul>
+                    <li><a href="./wishlist.html">لیست علاقه‌مندی‌ها</a></li>
+                    <li><a href="./accesories.html">لوازم جانبی</a></li>
+                    <li><a href="./aboutus.html">درباره ما</a></li>
+                    <li><a href="./contactus.html">تماس با ما</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>اطلاعات تماس</h3>
+                <ul>
+                    <li><a href="tel:22161112">22161112</a></li>
+                    <li><a href="#">08:00 - 21:00</a></li>
+                    <li><a href="#"> تهران، خیابان ولیعصر</a></li>
+                    <li><a href="mailto:GameShop@gmail.com"> GameShop@gmail.com</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>با ما در ارتباط باشید</h3>
+                <div class="footer-fav-wrap">
+                    <button type="button" class="icon-btn fav-btn"><img src="images/1.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/2.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/3.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/4.png" alt="icon" class="icon-img heart-icon"></button>
+                </div>
+                <form action="" method="post">
+                    <input type="email" placeholder="ایمیل خود را وارد کنید" required>
+                    <button type="submit">→</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const slides = document.querySelector(".slides");
+        const slide = document.querySelectorAll(".slide");
+        const nextBtn = document.querySelector(".next");
+        const prevBtn = document.querySelector(".prev");
+        const dotsContainer = document.querySelector(".dots");
+
+        let index = 0;
+        const totalSlides = slide.length;
+
+        // ساخت دات‌ها
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement("span");
+            if (i === 0) dot.classList.add("active");
+            dot.addEventListener("click", () => {
+                index = i;
+                updateSlider();
+            });
+            dotsContainer.appendChild(dot);
+        }
+
+        const dots = document.querySelectorAll(".dots span");
+
+        function updateSlider() {
+            slides.style.transform = `translateX(-${index * 100}%)`;
+
+            dots.forEach(dot => dot.classList.remove("active"));
+            dots[index].classList.add("active");
+        }
+
+        function nextSlide() {
+            index = (index + 1) % totalSlides;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            index = (index - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        }
+
+        nextBtn.addEventListener("click", nextSlide);
+        prevBtn.addEventListener("click", prevSlide);
+
+        // اسلاید اتومات
+        setInterval(nextSlide, 4000);
+    </script>
+
+    <script src="./js/userStorage.js"></script>
+    <script src="./js/header&footer.js"></script>
+
+
+</body>
+
+</html>

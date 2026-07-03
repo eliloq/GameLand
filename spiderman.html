@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>گیم لند</title>
+
+    <!-- استایل هدر و فوتر اصلی -->
+    <link rel="stylesheet" href="./style/headerStyle.css" />
+    <link rel="stylesheet" href="./style/spiderman.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ========== SITE HEADER START ========== -->
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+
+        <!-- لوگو -->
+        <a href="./index.html" class="logo">
+            <img src="images/Asset 4.png" class="hlogo" alt="گیم لند">
+        </a>
+
+        <!-- ناوبار دسکتاپ -->
+        <nav class="navbar">
+            <a href="./index.html">صفحه اصلی</a>
+            <a href="./accesories.html">محصولات</a>
+            <a href="./aboutus.html">درباره ما</a>
+            <a href="./contactus.html">ارتباط با ما</a>
+        </nav>
+
+        <!-- آیکون‌ها -->
+        <div class="iicon">
+
+            <!-- تاگل تم (دسکتاپ) -->
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم">
+                <svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="4.5"/>
+                    <line x1="12" y1="2" x2="12" y2="4"/>
+                    <line x1="12" y1="20" x2="12" y2="22"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="2" y1="12" x2="4" y2="12"/>
+                    <line x1="20" y1="12" x2="22" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <span class="toggle-ball"></span>
+                <svg class="moon" width="14" height="14" viewBox="0 0 24 24"
+                     fill="currentColor" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+
+            <div class="header-divider"></div>
+
+            <!-- جستجو -->
+            <button type="button" class="icon-btn" id="search-btn" aria-label="جستجو">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </button>
+
+            <!-- سبد خرید -->
+            <button type="button" class="icon-btn" id="cart-btn" aria-label="سبد خرید">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 01-8 0"/>
+                </svg>
+                <span id="cart-count">0</span>
+            </button>
+
+            <!-- کاربر -->
+            <button type="button" class="icon-btn" id="login-btn" aria-label="ورود">
+                <svg viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="2.2">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+            </button>
+
+            <!-- علاقه‌مندی -->
+            <button type="button" class="icon-btn" id="fav-btn" aria-label="علاقه‌مندی‌ها">
+                <svg viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.5">
+                    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                </svg>
+                <span id="fav-count">0</span>
+            </button>
+
+            <!-- همبرگر موبایل -->
+            <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="منو">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <!-- فرم جستجو -->
+        <form class="search-form" id="searchForm" onsubmit="return false">
+            <input type="search" placeholder="جستجو کنید..." aria-label="جستجو">
+            <button type="submit" class="search-submit">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </button>
+        </form>
+
+        <!-- باکس لاگین -->
+        <div class="login-form" id="loginBox">
+            <h3>ورود یا ثبت نام</h3>
+            <a href="./login.html" class="login-btn-link">ورود</a>
+            <a href="./register.html" class="login-btn-link">ثبت نام</a>
+        </div>
+
+    </header>
+
+    <div class="header-spacer"></div>
+
+    <!-- ========== سبد خرید کشویی ========== -->
+    <div id="cart-panel">
+        <div id="cart-header">
+            <h2>سبد خرید شما</h2>
+            <button id="close-cart">✕</button>
+        </div>
+        <div id="cart-items"></div>
+        <div id="cart-footer">
+            <div id="cart-total">مجموع: ۰ تومان</div>
+            <button id="view-cart">مشاهده سبد خرید</button>
+            <button id="checkout-btn">تسویه حساب</button>
+        </div>
+    </div>
+
+    <!-- ========== OVERLAY ========== -->
+    <div class="menu-overlay" id="menu-overlay"></div>
+
+    <!-- ========== SIDE MENU ========== -->
+    <nav class="side-menu" id="side-menu">
+        <div class="side-menu-top">
+            <button class="close-menu-btn" id="close-menu-btn">&times;</button>
+            <button type="button" class="theme-toggle-mobile" id="themeToggleMobile" aria-label="تغییر تم">
+                <svg class="sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="4.5"/>
+                    <line x1="12" y1="2" x2="12" y2="4"/>
+                    <line x1="12" y1="20" x2="12" y2="22"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="2" y1="12" x2="4" y2="12"/>
+                    <line x1="20" y1="12" x2="22" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <span class="toggle-ball"></span>
+                <svg class="moon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+        <a href="./index.html">صفحه اصلی</a>
+        <a href="./accesories.html">محصولات</a>
+        <a href="./aboutus.html">درباره ما</a>
+        <a href="./contactus.html">ارتباط با ما</a>
+    </nav>
+    <!-- ========== SITE HEADER END ========== -->
+    <!-- ========== محتوای اصلی صفحه Spider-Man 2 ========== -->
+
+    <!-- الگوی پس‌زمینه تار عنکبوت -->
+    <div class="spider-pattern"></div>
+    <div class="web-pattern"></div>
+
+    <!-- پارتیکل‌های پس‌زمینه -->
+    <div class="particles" id="particles"></div>
+
+    <!-- نماد عنکبوت -->
+    <div class="spider-symbol">
+        <svg viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="45" stroke="#DC143C" stroke-width="1.5" fill="none"/>
+            <path d="M50 10 L50 90 M10 50 L90 50" stroke="#DC143C" stroke-width="1"/>
+            <path d="M25 25 L75 75 M75 25 L25 75" stroke="#DC143C" stroke-width="1"/>
+            <circle cx="50" cy="50" r="8" fill="#DC143C" fill-opacity="0.5"/>
+            <circle cx="50" cy="50" r="3" fill="#4169E1"/>
+        </svg>
+    </div>
+
+    <!-- نوار پیشرفت -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- هدر مقاله -->
+    <div class="article-header">
+        <img src="images/s11.png" class="header-image" alt="Marvel's Spider-Man 2" onerror="this.src='https://placehold.co/1920x1080/DC143C/white?text=Spider-Man+2'">
+        <div class="header-overlay"></div>
+        <div class="header-glow"></div>
+        <div class="header-content">
+            <div class="article-title">
+                <span class="game-badge"><i class="fas fa-spider"></i>  دو مرد عنکبوتی  <i class="fas fa-mask"></i></span>
+                <h1>Marvel's Spider-Man 2<br>نبرد نهایی</h1>
+                <p>پیتر پارکر و مایلز مورالز متحد می‌شوند تا در برابر خطرناک‌ترین دشمنان تاریخ NYC بایستند</p>
+                <div class="article-meta">
+                    <span><i class="fas fa-calendar-alt"></i> انتشار: ۲۰ اکتبر ۲۰۲۴</span>
+                    <span><i class="fas fa-star"></i> امتیاز: ۹.۱/۱۰</span>
+                    <span><i class="fas fa-gamepad"></i> پلتفرم: PS5</span>
+                    <span><i class="fas fa-clock"></i> زمان بازی: ۲۰-۲۵ ساعت</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- محتوای اصلی -->
+    <div class="article-container">
+        <div class="intro-card">
+            <p>Marvel's Spider-Man 2 بالاخره منتشر شد! این نسخه با دو شخصیت قابل بازی (پیتر پارکر و مایلز مورالز)، نقشه‌ای دو برابر بزرگتر از نسخه قبلی، داستانی عمیق‌تر و مبارزات نفس‌گیر، بهترین تجربه از یک بازی ابرقهرمانی را ارائه می‌دهد.</p>
+            <p>در این مقاله به بررسی کامل ویژگی‌های جدید، داستان، شخصیت‌ها، Venom و هر آنچه باید درباره Marvel's Spider-Man 2 بدانید می‌پردازیم.</p>
+            <div class="quote">
+                <i class="fas fa-quote-right" style="color: #DC143C; margin-left: 12px;"></i> Spider-Man 2 یک شاهکار بی‌نظیر در ژانر ابرقهرمانی است. ترکیب دو شخصیت، داستانی عمیق و Venom ترسناک، تجربه‌ای فراموش‌نشدنی خلق کرده.
+                <div style="margin-top: 12px; font-size: 0.85rem; color: #DC143C;">— نقد IGN</div>
+            </div>
+        </div>
+
+        <!-- بخش امکانات ویژه -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="#DC143C" stroke-width="1.5" fill="none"/>
+                        <path d="M12 2L12 12L17 17" stroke="#DC143C" stroke-width="1.5"/>
+                        <circle cx="12" cy="12" r="2" fill="#DC143C"/>
+                    </svg>
+                </div>
+                <h4>دو شخصیت قابل بازی</h4>
+                <p>تجربه بازی با پیتر پارکر و مایلز مورالز با قابلیت‌های منحصر به فرد</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="2" y="6" width="20" height="12" rx="2" stroke="#DC143C" stroke-width="1.5" fill="none"/>
+                        <path d="M8 10H16" stroke="#DC143C" stroke-width="1.5"/>
+                        <path d="M8 14H12" stroke="#DC143C" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <h4>نقشه دو برابر بزرگتر</h4>
+                <p>اضافه شدن محله‌های جدید Brooklyn و Queens به منهتن</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M4 4L20 20M20 4L4 20" stroke="#DC143C" stroke-width="1.5"/>
+                        <circle cx="12" cy="12" r="10" stroke="#DC143C" stroke-width="1.5" fill="none"/>
+                    </svg>
+                </div>
+                <h4>مبارزه با Venom</h4>
+                <p>نبرد با یکی از قدرتمندترین و ترسناک‌ترین ویلن‌های تاریخ Spider-Man</p>
+            </div>
+        </div>
+
+        <!-- بخش بیشتر بخوانید -->
+        <div class="read-more-section">
+            <div class="section-title">
+                <i class="fas fa-info-circle"></i>
+                <span>جزئیات کامل Spider-Man 2</span>
+            </div>
+            <div class="content-text" id="shortContent">
+                <p>🕷️ نسخه کامل Marvel's Spider-Man 2 برای کنسول PS5®</p>
+                <p>🎮 دو شخصیت قابل بازی با قابلیت‌های منحصر به فرد</p>
+                <p>🗺️ نقشه دو برابر بزرگتر با محله‌های جدید Brooklyn و Queens</p>
+            </div>
+
+            <div id="fullContent" class="full-content">
+                <div class="content-text">
+                    <h3>🕷️ داستان: نبرد نهایی با Venom</h3>
+                    <p>داستان Spider-Man 2 پس از وقایع Miles Morales روایت می‌شود. پیتر پارکر و مایلز مورالز با جدی‌ترین تهدید زندگی خود روبرو می‌شوند: هری آزبورن که به symbiot Venom آلوده شده است. سم بیگانه نه تنها هری را به هیولایی قدرتمند تبدیل کرده،
+                        بلکه در حال گسترش در سراسر نیویورک است. این بار، دو مرد عنکبوتی باید متحد شوند تا شهر و دوست قدیمی خود را نجات دهند.</p>
+
+                    <h3>🎮 گیم‌پلی و مبارزات پیشرفته</h3>
+                    <p>سیستم مبارزات در Spider-Man 2 به طور کامل بازطراحی شده است. هر دو شخصیت توانایی‌های منحصر به فردی دارند:</p>
+                    <ul class="feature-list">
+                        <li><strong>پیتر پارکر (لباس سیاه):</strong> توانایی‌های جدید symbiot شامل tentacle attacks و حملات خشن‌تر</li>
+                        <li><strong>مایلز مورالز:</strong> قابلیت‌های جدید bio-electric با انفجارهای گسترده و زنجیره‌ای</li>
+                        <li><strong>حرکت جدید Web Wings:</strong> قابلیت گلایدینگ و سرعت فوق‌العاده در حرکت</li>
+                        <li><strong>سیستم ترکیبی حملات:</strong> استفاده از توانایی‌های هر دو شخصیت در توالی‌های ترکیبی</li>
+                    </ul>
+
+                    <h3>🗺️ نیویورک بزرگتر و زنده‌تر</h3>
+                    <p>نقشه Spider-Man 2 دو برابر نسخه اول است. محله‌های جدید Brooklyn و Queens به منهتن اضافه شده‌اند. هر محله با جزئیات دقیق شبیه‌سازی شده و پر از مأموریت‌های جانبی و رویدادهای تصادفی است. از مأموریت‌های نجات شهروندان گرفته تا تعقیب و گریزهای
+                        نفس‌گیر با ماشین‌های جنایتکاران.</p>
+
+                    <ul class="feature-list">
+                        <li><strong>منهتن:</strong> مناطق معروف مانند Times Square، Central Park و Hell's Kitchen</li>
+                        <li><strong>Brooklyn:</strong> محله متولد شدن مایلز با ساختمان‌های مشخص و برج‌های بلند</li>
+                        <li><strong>Queens:</strong> محله کودکی پیتر با خانه‌های یک خانواده و خیابان‌های آرام</li>
+                        <li><strong>Coney Island:</strong> منطقه تفریحی با شهربازی قابل تعامل</li>
+                    </ul>
+
+                    <h3>🦹 Villains: از Kraven تا Venom</h3>
+                    <p>Spider-Man 2 میزبان برخی از قدرتمندترین و محبوب‌ترین ویلن‌های دنیای Spider-Man است:</p>
+                    <ul class="feature-list">
+                        <li><strong>Venom (هری آزبورن):</strong> تهدید اصلی بازی با توانایی‌های symbiot مخرب</li>
+                        <li><strong>Kraven the Hunter:</strong> شکارچی حرفه‌ای که به دنبال قوی‌ترین شکارهاست</li>
+                        <li><strong>Lizard (دکتر کانرز):</strong> دانشمندی که به هیولای مارمولک تبدیل شده</li>
+                        <li><strong>Mysterio:</strong> مأموریت‌های تریلر با توهمات فریبنده</li>
+                        <li><strong>Mr. Negative:</strong> بازگشت مارتین لی از نسخه اول با نقش بزرگتر</li>
+                    </ul>
+
+                    <div class="quote">
+                        <i class="fas fa-quote-right" style="color: #DC143C; margin-left: 12px;"></i> Spider-Man 2 استاندارد جدیدی برای بازی‌های ابرقهرمانی تعیین کرده است. از گیم‌پلی تا داستان و گرافیک، همه چیز بی‌نقص است.
+                        <div style="margin-top: 12px; font-size: 0.85rem;">— GameSpot</div>
+                    </div>
+
+                    <h3>🎮 حالت‌های اضافی و New Game+</h3>
+                    <p>پس از اتمام داستان اصلی، حالت New Game+ با چالش‌های جدید، لباس‌های انحصاری و مهارت‌های جدید در دسترس است. همچنین مأموریت‌های جانبی جدید و رویدادهای فصلی به طور منظم اضافه می‌شوند.</p>
+
+                    <h3>📊 آمار و ارقام شگفت‌انگیز</h3>
+                    <ul class="feature-list">
+                        <li>بیش از ۲.۵ میلیون نسخه فروش در ۲۴ ساعت اول انتشار</li>
+                        <li>بیش از ۶۵ لباس قابل قفل کردن برای پیتر و مایلز</li>
+                        <li>نقشه دو برابر بزرگتر از نسخه اول (بیش از ۵ کیلومتر مربع)</li>
+                        <li>بیش از ۳۰ ساعت محتوای اصلی + ۱۵ ساعت محتوای جانبی</li>
+                        <li>۵ ویلن اصلی با مأموریت‌های داستانی مستقل</li>
+                        <li>۱۰۰+ کلکسیون قابل جمع‌آوری در سراسر شهر</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button class="read-more-btn" id="readMoreBtn">
+                <span id="btnText">بیشتر بخوانید</span>
+                <i class="fas fa-chevron-down" id="btnIcon"></i>
+            </button>
+        </div>
+
+        <!-- گالری تصاویر -->
+        <div class="gallery-section">
+            <div class="section-title">
+                <i class="fas fa-images"></i>
+                <span>گالری تصاویر Spider-Man 2</span>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/s1.jpg" alt="Peter Parker" onerror="this.src='https://placehold.co/400x250/DC143C/white?text=Peter+Parker'">
+                    <div class="gallery-overlay">پیتر پارکر - لباس سیاه</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/s2.jpeg" alt="Miles Morales" onerror="this.src='https://placehold.co/400x250/4169E1/white?text=Miles+Morales'">
+                    <div class="gallery-overlay"> توانایی‌های جدید</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/s3.jpg" alt="Venom" onerror="this.src='https://placehold.co/400x250/000000/white?text=Venom'">
+                    <div class="gallery-overlay"> خطرناک‌ترین دشمن</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-to-top" id="backToTop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor"/>
+        </svg>
+    </div>
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="row">
+            <div class="col">
+                <img src="images/logo6.png" class="flogo" alt="Game Shop Logo">
+                <p>فروشگاه بازی ارائه‌دهنده انواع کنسول‌های بازی، بازی‌های PS4 و PS5 و سایر لوازم جانبی</p>
+            </div>
+            <div class="col">
+                <h3>دسترسی سریع</h3>
+                <ul>
+                    <li><a href="./wishlist.html">لیست علاقه‌مندی‌ها</a></li>
+                    <li><a href="./accesories.html">لوازم جانبی</a></li>
+                    <li><a href="./aboutus.html">درباره ما</a></li>
+                    <li><a href="./contactus.html">تماس با ما</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>اطلاعات تماس</h3>
+                <ul>
+                    <li><a href="tel:22161112">22161112</a></li>
+                    <li><a href="#">08:00 - 21:00</a></li>
+                    <li><a href="#"> تهران، خیابان ولیعصر</a></li>
+                    <li><a href="mailto:GameShop@gmail.com"> GameShop@gmail.com</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>با ما در ارتباط باشید</h3>
+                <div class="footer-fav-wrap">
+                    <button type="button" class="icon-btn fav-btn"><img src="images/1.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/2.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/3.png" alt="icon" class="icon-img heart-icon"></button>
+                    <button type="button" class="icon-btn fav-btn"><img src="images/4.png" alt="icon" class="icon-img heart-icon"></button>
+                </div>
+                <form action="" method="post">
+                    <input type="email" placeholder="ایمیل خود را وارد کنید" required>
+                    <button type="submit">→</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/header&footer.js"></script>
+
+    <script>
+        // ========== اسکریپت‌های اختصاصی صفحه Spider-Man ==========
+
+        // پارتیکل‌های پس‌زمینه
+        function createParticles() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+            for (let i = 0; i < 80; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 70 + 15;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 18 + 10 + 's';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // بیشتر بخوانید
+        const readMoreBtn = document.getElementById("readMoreBtn");
+        const fullContent = document.getElementById("fullContent");
+        const btnText = document.getElementById("btnText");
+        const btnIcon = document.getElementById("btnIcon");
+
+        if (readMoreBtn) {
+            readMoreBtn.onclick = () => {
+                const isOpen = fullContent.classList.contains("show");
+                if (isOpen) {
+                    fullContent.classList.remove("show");
+                    btnText.textContent = "بیشتر بخوانید";
+                    btnIcon.classList.remove("fa-chevron-up");
+                    btnIcon.classList.add("fa-chevron-down");
+                } else {
+                    fullContent.classList.add("show");
+                    btnText.textContent = "بستن";
+                    btnIcon.classList.remove("fa-chevron-down");
+                    btnIcon.classList.add("fa-chevron-up");
+                }
+            };
+        }
+
+        // نوار پیشرفت اسکرول
+        window.addEventListener("scroll", () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            const progressBar = document.getElementById("progressBar");
+            if (progressBar) progressBar.style.width = scrolled + "%";
+        });
+
+        // دکمه بازگشت به بالا
+        const backToTop = document.getElementById("backToTop");
+        if (backToTop) {
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 300) {
+                    backToTop.classList.add("show");
+                } else {
+                    backToTop.classList.remove("show");
+                }
+            });
+            backToTop.onclick = () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            };
+        }
+    </script>
+</body>
+
+</html>

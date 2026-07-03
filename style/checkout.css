@@ -1,0 +1,814 @@
+/* ─── فونت Vazir (هماهنگ با سبد خرید) ─── */
+
+@font-face {
+    font-family: 'Vazir';
+    src: url('../fonts/Vazir.ttf') format('truetype');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Vazir', 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+    background-color: #0b0c16;
+    color: #f1f5f9;
+    direction: rtl;
+    min-height: 100vh;
+}
+
+.neon-glow-purple {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+}
+
+.neon-glow-green {
+    box-shadow: 0 0 15px rgba(0, 192, 133, 0.35);
+}
+
+body.light-mode .bg-\[#0e0f1e\] {
+    background: #ffffff !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+body.light-mode .bg-\[#0e0f1e\] label {
+    color: #64748b !important;
+}
+
+body.light-mode #checkout-discount-code {
+    background: #f1f5f9 !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+    color: #1e293b !important;
+}
+
+body.light-mode #checkout-discount-code::placeholder {
+    color: #94a3b8 !important;
+}
+
+body.light-mode #checkout-discount-code:focus {
+    border-color: rgba(139, 92, 246, 0.5) !important;
+}
+
+
+/* Light Mode: باکس کد تخفیف */
+
+body.light-mode .discount-box {
+    background: #ffffff !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+body.light-mode .discount-label {
+    color: #64748b !important;
+}
+
+body.light-mode .discount-input {
+    background: #f1f5f9 !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+    color: #1e293b !important;
+}
+
+body.light-mode .discount-input::placeholder {
+    color: #94a3b8 !important;
+}
+
+body.light-mode .discount-input:focus {
+    border-color: rgba(139, 92, 246, 0.5) !important;
+}
+
+
+/* Custom scrollbars */
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0d0f22;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1e1b4b;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #312e81;
+}
+
+
+/* Confetti animations */
+
+.confetti-piece {
+    position: fixed;
+    top: -10px;
+    z-index: 9999;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh) rotate(360deg);
+    }
+}
+
+
+/* Custom animations */
+
+.fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+.slide-up {
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.scale-up {
+    animation: scaleUp 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes scaleUp {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* ─────────────────────────────────────────
+   STEPPER هماهنگ با سبد خرید (آیکون‌دار)
+───────────────────────────────────────── */
+
+.checkout-progress-co {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.progress-line-co {
+    position: absolute;
+    top: 24px;
+    left: 10%;
+    right: 10%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 999px;
+}
+
+
+/* خط پیشرفت — از راست (RTL): step 1 تکمیل‌شده = 33% */
+
+.progress-line-co::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    width: 33.33%;
+    height: 100%;
+    background: linear-gradient(90deg, #a855f7, #8b5cf6);
+    border-radius: inherit;
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
+}
+
+.step-co {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 2;
+    min-width: 70px;
+}
+
+.step-icon-co {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #17181d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #9ca3af;
+    transition: all 0.3s ease;
+}
+
+
+/* تکمیل‌شده: سبز */
+
+.step-co.done .step-icon-co {
+    background: #00c085;
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 0 12px rgba(0, 192, 133, 0.35);
+}
+
+
+/* فعال: بنفش با glow */
+
+.step-co.active .step-icon-co {
+    background: linear-gradient(135deg, #8b5cf6, #a855f7);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 0 0 6px rgba(139, 92, 246, 0.15), 0 0 20px rgba(139, 92, 246, 0.45);
+}
+
+.step-co span {
+    font-size: 12px;
+    color: #9ca3af;
+    font-family: 'Vazir', sans-serif;
+    text-align: center;
+}
+
+.step-co.done span {
+    color: #94a3b8;
+}
+
+.step-co.active span {
+    color: #f1f5f9;
+    font-weight: 700;
+}
+
+
+/* موبایل: stepper */
+
+@media (max-width: 640px) {
+    .checkout-progress-co {
+        gap: 8px;
+        padding: 0 4px;
+    }
+    .step-co {
+        min-width: 55px;
+    }
+    .step-icon-co {
+        width: 40px;
+        height: 40px;
+    }
+    .step-co span {
+        font-size: 10px;
+    }
+    .progress-line-co {
+        top: 20px;
+    }
+}
+
+
+/* ==========================================
+   LIGHT MODE - CHECKOUT PAGE
+   ========================================== */
+
+body.light-mode {
+    --bg: #f1f5f9;
+    --surface: rgba(255, 255, 255, 0.9);
+    --surface-solid: #ffffff;
+    --border: rgba(0, 0, 0, 0.06);
+    --primary: #6741d9;
+    --primary-light: #845ef7;
+    --text: #1e293b;
+    --muted: #64748b;
+    background: #f1f5f9;
+    color: var(--text);
+}
+
+
+/* ─── Light Mode Stepper ─── */
+
+body.light-mode .progress-line-co {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+body.light-mode .progress-line-co::before {
+    background: linear-gradient(90deg, #845ef7, #6741d9);
+    box-shadow: 0 0 10px rgba(103, 65, 217, 0.3);
+}
+
+body.light-mode .step-icon-co {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    color: #64748b;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+body.light-mode .step-co.done .step-icon-co {
+    background: #0b8a62;
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 0 12px rgba(11, 138, 98, 0.25);
+}
+
+body.light-mode .step-co.active .step-icon-co {
+    background: linear-gradient(135deg, #6741d9, #845ef7);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 0 0 5px rgba(103, 65, 217, 0.15), 0 6px 14px rgba(103, 65, 217, 0.2);
+}
+
+body.light-mode .step-co span {
+    color: #64748b;
+}
+
+body.light-mode .step-co.done span {
+    color: #475569;
+}
+
+body.light-mode .step-co.active span {
+    color: #1e293b;
+    font-weight: 700;
+}
+
+
+/* ========== Hero Banner ========== */
+
+body.light-mode .bg-gradient-to-br.from-\[\#121633\] {
+    background: linear-gradient(135deg, #eef2ff, #e8edf9, #f1f4fb) !important;
+    border-color: rgba(103, 65, 217, 0.15) !important;
+}
+
+body.light-mode .bg-gradient-to-br.from-\[\#121633\] .text-slate-100 {
+    color: #1e293b !important;
+}
+
+body.light-mode .bg-gradient-to-br.from-\[\#121633\] .text-slate-400 {
+    color: #64748b !important;
+}
+
+body.light-mode .bg-gradient-to-br.from-\[\#121633\] .text-slate-200 {
+    color: #1e293b !important;
+}
+
+
+/* ========== Main Cards ========== */
+
+body.light-mode .bg-\[\#101226\]\/70,
+body.light-mode .bg-\[\#101226\]\/80,
+body.light-mode .bg-\[\#101226\]\/90 {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(12px);
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+body.light-mode .border-indigo-950\/80,
+body.light-mode .border-indigo-950 {
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+
+/* ========== Text Colors ========== */
+
+body.light-mode .text-slate-100 {
+    color: #1e293b !important;
+}
+
+body.light-mode .text-slate-200 {
+    color: #1e293b !important;
+}
+
+body.light-mode .text-slate-300 {
+    color: #334155 !important;
+}
+
+body.light-mode .text-slate-400 {
+    color: #64748b !important;
+}
+
+body.light-mode .text-slate-500 {
+    color: #94a3b8 !important;
+}
+
+body.light-mode .text-slate-600 {
+    color: #475569 !important;
+}
+
+
+/* ========== Address Cards ========== */
+
+body.light-mode .bg-\[\#12142d\] {
+    background: #f8fafc !important;
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+body.light-mode .border-indigo-950\/40 {
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+body.light-mode .text-indigo-300 {
+    color: #6741d9 !important;
+}
+
+body.light-mode .bg-indigo-600\/10 {
+    background: rgba(103, 65, 217, 0.08) !important;
+}
+
+body.light-mode .bg-indigo-600\/10:hover {
+    background: rgba(103, 65, 217, 0.15) !important;
+}
+
+
+/* ========== Payment Methods ========== */
+
+body.light-mode #pay-ipg {
+    background: rgba(103, 65, 217, 0.05) !important;
+    border-color: #6741d9 !important;
+}
+
+body.light-mode #pay-ipg .text-cyan-400 {
+    color: #6741d9 !important;
+}
+
+body.light-mode #pay-ipg .bg-cyan-950\/80 {
+    background: rgba(103, 65, 217, 0.1) !important;
+    border-color: rgba(103, 65, 217, 0.2) !important;
+}
+
+body.light-mode #pay-cod,
+body.light-mode #pay-wallet {
+    background: #f8fafc !important;
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+body.light-mode #pay-cod:hover,
+body.light-mode #pay-wallet:hover {
+    background: #f1f5f9 !important;
+    border-color: rgba(103, 65, 217, 0.2) !important;
+}
+
+body.light-mode #pay-cod .text-slate-300,
+body.light-mode #pay-wallet .text-slate-300 {
+    color: #1e293b !important;
+}
+
+body.light-mode #pay-cod .text-slate-400,
+body.light-mode #pay-wallet .text-slate-400 {
+    color: #64748b !important;
+}
+
+body.light-mode #pay-cod .bg-slate-950,
+body.light-mode #pay-wallet .bg-slate-950 {
+    background: rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-mode #pay-cod .text-slate-500,
+body.light-mode #pay-wallet .text-slate-500 {
+    color: #64748b !important;
+}
+
+
+/* ========== Summary Sidebar ========== */
+
+body.light-mode .bg-\[\#101226\]\/80 {
+    background: rgba(255, 255, 255, 0.9) !important;
+}
+
+body.light-mode .border-indigo-950\/60 {
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+body.light-mode .bg-indigo-950\/80 {
+    background: rgba(103, 65, 217, 0.08) !important;
+    border-color: rgba(103, 65, 217, 0.1) !important;
+}
+
+body.light-mode .text-cyan-400 {
+    color: #6741d9 !important;
+}
+
+body.light-mode .bg-indigo-950\/40 {
+    background: rgba(103, 65, 217, 0.05) !important;
+    border-color: rgba(103, 65, 217, 0.08) !important;
+}
+
+body.light-mode .bg-\[\#0c0d1b\] {
+    background: rgba(0, 0, 0, 0.05) !important;
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+body.light-mode .text-purple-300 {
+    color: #6741d9 !important;
+}
+
+body.light-mode .bg-\[\#0f1d24\] {
+    background: rgba(103, 65, 217, 0.05) !important;
+    border-color: rgba(103, 65, 217, 0.1) !important;
+}
+
+body.light-mode .text-emerald-400 {
+    color: #0b8a62 !important;
+}
+
+
+/* ========== Profile Badge ========== */
+
+body.light-mode .bg-\[\#070815\]\/90 {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+
+/* ========== Shipping Progress ========== */
+
+body.light-mode #free-ship-tag-title {
+    color: #64748b !important;
+}
+
+body.light-mode #free-ship-status {
+    color: #6741d9 !important;
+}
+
+
+/* ========== Invoice Items List ========== */
+
+body.light-mode .bg-\[\#0a0b1a\] {
+    background: #f8fafc !important;
+    border-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-mode .border-indigo-950\/30 {
+    border-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+
+/* ========== Buttons ========== */
+
+body.light-mode .bg-gradient-to-r.from-emerald-500 {
+    background: linear-gradient(135deg, #0b8a62, #0a7a55) !important;
+}
+
+body.light-mode .bg-gradient-to-r.from-emerald-500:hover {
+    background: linear-gradient(135deg, #0a7a55, #096a4a) !important;
+}
+
+body.light-mode .bg-indigo-600 {
+    background: #6741d9 !important;
+}
+
+body.light-mode .bg-indigo-600:hover {
+    background: #5a37c4 !important;
+}
+
+
+/* ========== Badges & Tags ========== */
+
+body.light-mode .bg-indigo-500\/15 {
+    background: rgba(103, 65, 217, 0.08) !important;
+}
+
+body.light-mode .border-indigo-500\/30 {
+    border-color: rgba(103, 65, 217, 0.15) !important;
+}
+
+body.light-mode .bg-cyan-500\/15 {
+    background: rgba(11, 138, 98, 0.08) !important;
+}
+
+body.light-mode .text-cyan-300 {
+    color: #0b8a62 !important;
+}
+
+body.light-mode .border-cyan-500\/30 {
+    border-color: rgba(11, 138, 98, 0.15) !important;
+}
+
+body.light-mode .bg-emerald-500\/10 {
+    background: rgba(11, 138, 98, 0.08) !important;
+}
+
+body.light-mode .border-emerald-500\/20 {
+    border-color: rgba(11, 138, 98, 0.15) !important;
+}
+
+
+/* ========== Success Screen ========== */
+
+body.light-mode #success-screen .bg-\[\#101226\]\/90 {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+body.light-mode #success-screen .bg-\[\#05060e\] {
+    background: #f8fafc !important;
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+body.light-mode .bg-emerald-950\/80 {
+    background: rgba(11, 138, 98, 0.1) !important;
+    border-color: rgba(11, 138, 98, 0.15) !important;
+}
+
+
+/* ========== Bank Gateway ========== */
+
+body.light-mode #bank-gateway .bg-\[\#f4f6fa\] {
+    background: #f1f5f9 !important;
+}
+
+body.light-mode #bank-gateway .text-slate-800 {
+    color: #1e293b !important;
+}
+
+body.light-mode #bank-gateway .text-slate-900 {
+    color: #0f172a !important;
+}
+
+body.light-mode #bank-gateway .text-slate-600 {
+    color: #475569 !important;
+}
+
+body.light-mode #bank-gateway .text-slate-500 {
+    color: #64748b !important;
+}
+
+body.light-mode #bank-gateway .bg-\[\#f8fafc\] {
+    background: #ffffff !important;
+}
+
+body.light-mode #bank-gateway .border-slate-200 {
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+body.light-mode #bank-gateway .border-slate-300 {
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+body.light-mode #bank-gateway .bg-slate-100 {
+    background: #f1f5f9 !important;
+}
+
+body.light-mode #bank-gateway .border-slate-100 {
+    border-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+body.light-mode #bank-gateway .bg-blue-50 {
+    background: rgba(103, 65, 217, 0.05) !important;
+}
+
+body.light-mode #bank-gateway .text-blue-800 {
+    color: #6741d9 !important;
+}
+
+body.light-mode #bank-gateway .border-blue-200\/60 {
+    border-color: rgba(103, 65, 217, 0.1) !important;
+}
+
+body.light-mode #bank-gateway .bg-rose-600 {
+    background: #6741d9 !important;
+}
+
+body.light-mode #bank-gateway .text-rose-600 {
+    color: #dc2626 !important;
+}
+
+body.light-mode #bank-gateway .text-indigo-600 {
+    color: #6741d9 !important;
+}
+
+body.light-mode #bank-gateway .bg-emerald-600 {
+    background: #0b8a62 !important;
+}
+
+body.light-mode #bank-gateway .bg-emerald-600:hover {
+    background: #0a7a55 !important;
+}
+
+body.light-mode #bank-gateway .bg-indigo-600 {
+    background: #6741d9 !important;
+}
+
+body.light-mode #bank-gateway .bg-indigo-600:hover {
+    background: #5a37c4 !important;
+}
+
+
+/* ========== Modal Overlays ========== */
+
+body.light-mode .bg-black\/80 {
+    background: rgba(0, 0, 0, 0.4) !important;
+}
+
+body.light-mode .bg-\[\#101226\] {
+    background: #ffffff !important;
+}
+
+body.light-mode .bg-slate-950 {
+    background: #f8fafc !important;
+}
+
+body.light-mode .border-indigo-900 {
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+body.light-mode .text-purple-400 {
+    color: #6741d9 !important;
+}
+
+
+/* ========== Address Cards Grid - Light Mode ========== */
+
+body.light-mode #address-grid .bg-\[\#121429\] {
+    background: #f8fafc !important;
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+body.light-mode #address-grid .bg-\[\#121429\]:hover {
+    background: #f1f5f9 !important;
+    border-color: rgba(103, 65, 217, 0.2) !important;
+}
+
+body.light-mode #address-grid .bg-\[\#181a38\] {
+    background: #eef2ff !important;
+    border-color: rgba(103, 65, 217, 0.4) !important;
+}
+
+body.light-mode #address-grid .border-purple-500\/80 {
+    border-color: rgba(103, 65, 217, 0.4) !important;
+}
+
+body.light-mode #address-grid .text-slate-200 {
+    color: #1e293b !important;
+}
+
+body.light-mode #address-grid .text-slate-400 {
+    color: #64748b !important;
+}
+
+body.light-mode #address-grid .border-slate-700 {
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-mode #address-grid .border-purple-400 {
+    border-color: #6741d9 !important;
+}
+
+body.light-mode #address-grid .bg-purple-500 {
+    background: #6741d9 !important;
+}
+
+body.light-mode #address-grid .bg-indigo-950 {
+    background: rgba(103, 65, 217, 0.08) !important;
+}
+
+body.light-mode #address-grid .text-indigo-300 {
+    color: #6741d9 !important;
+}
+
+body.light-mode #address-grid .border-indigo-900\/30 {
+    border-color: rgba(103, 65, 217, 0.15) !important;
+}
+
+body.light-mode #address-grid .text-cyan-400 {
+    color: #6741d9 !important;
+}
+
+body.light-mode #address-grid .text-rose-400 {
+    color: #e11d48 !important;
+}
+
+body.light-mode #address-grid .border-indigo-950\/60 {
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+body.light-mode #address-grid .bg-\[\#16182e\]\/40 {
+    background: rgba(0, 0, 0, 0.03) !important;
+}
+
+
+/* ========== Scrollbar Light Mode ========== */
+
+body.light-mode::-webkit-scrollbar-track {
+    background: #e8edf9;
+}
+
+body.light-mode::-webkit-scrollbar-thumb {
+    background: #c4b5fd;
+    border-radius: 4px;
+}
+
+body.light-mode::-webkit-scrollbar-thumb:hover {
+    background: #a78bfa;
+}

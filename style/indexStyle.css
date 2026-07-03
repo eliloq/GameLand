@@ -1,0 +1,1216 @@
+@font-face {
+    font-family: 'Vazir';
+    src: url('../fonts/Vazir.ttf') format('truetype');
+}
+
+* {
+    font-family: 'Vazir', sans-serif !important;
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+body {
+    background-color: #1a1c25;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+
+/* ========== HOME SLIDER ========== */
+
+.home {
+    width: 100%;
+    height: 89vh;
+    min-height: 450px;
+    overflow: hidden;
+    position: relative;
+    margin-top: 0;
+    padding-top: 0;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.slider {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slides {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    transform: translateX(0);
+    transition: transform 700ms ease-in-out;
+}
+
+.slide {
+    flex: 0 0 100%;
+    height: 100%;
+    position: relative;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: auto 100%;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.content {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+    padding: 0 16px;
+    width: min(900px, 92vw);
+}
+
+.content h2 {
+    font-size: clamp(26px, 4vw, 52px);
+    line-height: 1.15;
+    margin-bottom: 14px;
+}
+
+.content p {
+    font-size: clamp(14px, 2vw, 20px);
+    margin-bottom: 26px;
+    opacity: 0.95;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 55px;
+    background: #674bd2;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.btn:hover {
+    background: #a852f9;
+}
+
+.prev,
+.next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 0;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    line-height: 1;
+}
+
+.prev {
+    left: 18px;
+}
+
+.next {
+    right: 18px;
+}
+
+.prev:hover,
+.next:hover {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.dots {
+    position: absolute;
+    bottom: 22px;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    text-align: center;
+}
+
+.dots span {
+    width: 12px;
+    height: 12px;
+    margin: 0 6px;
+    border-radius: 50%;
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.dots span.active {
+    background: #fff;
+    transform: scale(1.15);
+}
+
+
+/* ========== SERVICES (afterbanner) ========== */
+
+.services {
+    width: 1170px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+}
+
+.services img {
+    width: 650px;
+    padding-left: 5px;
+}
+
+.section-text {
+    margin: 30px 0;
+    width: 530px;
+    transition: all 0.5s ease;
+    padding: 20px;
+    padding-right: 10px;
+}
+
+.section-text h3 {
+    color: #a166d2;
+    font-weight: 600;
+    font-size: 2rem;
+    margin: 5px 0 10px;
+    transition: all 0.5s ease;
+    cursor: pointer;
+}
+
+.section-text p {
+    color: #74757a;
+    text-align: justify;
+    line-height: 40px;
+    border-bottom: 1px solid #e2e2e2;
+    padding-bottom: 20px;
+    margin-top: 16px;
+    transition: all 0.5s ease;
+    cursor: pointer;
+    font-size: 1.3rem;
+}
+
+.section-text:hover {
+    transform: scale(1.05);
+}
+
+.section-text:hover .gaming-title {
+    color: #A961D9;
+    transform: scale(1.12);
+}
+
+.section-text:hover .gaming-text {
+    color: #e6e6e6 !important;
+    transform: scale(1.04);
+}
+
+.section-links {
+    margin-top: 40px;
+    display: flex;
+}
+
+.section-links .first-button,
+.section-links .second-button {
+    transition: all 0.4s ease;
+}
+
+.first-button {
+    padding: 12px 28px;
+}
+
+.second-button {
+    padding: 10px 22px;
+}
+
+.section-links .first-button:hover,
+.section-links .second-button:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 20px rgba(169, 97, 217, 0.6);
+}
+
+.section-links .first-button {
+    font-size: 1.1rem;
+    color: #000;
+    background: linear-gradient(0deg, rgba(103, 75, 210, 1) 0%, rgba(183, 107, 214, 1) 100%);
+    padding: 8px 18px;
+    border: none;
+    border-radius: 10px;
+    margin-left: 10px;
+    text-decoration: none;
+}
+
+.section-links .second-button {
+    font-size: 1.1rem;
+    color: #102f54;
+    background: linear-gradient(0deg, rgba(103, 75, 210, 1) 0%, rgba(183, 107, 214, 1) 100%);
+    background-color: rgba(232, 239, 254, 0.7);
+    padding: 8px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    margin-left: 15px;
+}
+
+
+/* ========== BANNER ========== */
+
+#bbn {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 40px;
+}
+
+
+/* ========== CARDS (articles & news) ========== */
+
+.cards {
+    width: 100% !important;
+    max-width: 1450px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 30px 20px !important;
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.titr1,
+.cards {
+    text-align: center !important;
+    display: flex !important;
+    justify-content: center !important;
+    padding-top: 50px;
+}
+
+.card {
+    box-shadow: 5px 4px 4px #161820;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    transform: translateY(0) scale(1);
+    background-color: #121421;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.07);
+    box-shadow: 0 12px 30px rgba(169, 97, 217, 0.25);
+    z-index: 10;
+}
+
+.cards:hover .card {
+    opacity: 0.55;
+    transition: 0.35s ease;
+}
+
+.cards .card:hover {
+    opacity: 1;
+}
+
+.card-image {
+    width: 100%;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.card:hover .card-image {
+    transform: scale(1.06);
+    filter: brightness(1.1);
+}
+
+.cardcont {
+    line-height: 1.5rem;
+    padding: 15px;
+    background-color: #121421;
+    text-align: center;
+}
+
+.cardcont h2 {
+    transition: all 0.3s ease;
+    font-size: 20px;
+    color: #ffff;
+}
+
+.card:hover .cardcont h2 {
+    color: #A961D9 !important;
+}
+
+.cardcont p {
+    transition: all 0.3s ease;
+    margin-top: 30px;
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-bottom: 40px;
+    font-size: 14px;
+}
+
+.card:hover .cardcont p {
+    color: #e8e8e8;
+}
+
+.btn3 {
+    text-align: center;
+    align-items: center;
+    background-color: #121421;
+    border-radius: 0 0 20px 20px;
+    padding: 15px;
+}
+
+.btns {
+    background: linear-gradient(0deg, rgba(103, 75, 210, 1) 0%, rgba(183, 107, 214, 1) 100%);
+    border-radius: 6px;
+    box-shadow: rgba(0, 0, 0, 0.1) 0 2px 4px;
+    color: #ffffff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    line-height: 1;
+    overflow: hidden;
+    padding: 0 20px;
+    position: relative;
+    text-align: center;
+    vertical-align: top;
+    white-space: nowrap;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btns:hover {
+    box-shadow: rgba(122, 39, 177, 0.614) 0 3px 8px;
+    transform: scale(1.08);
+    box-shadow: 0 0 12px rgba(169, 97, 217, 0.5);
+}
+
+
+/* ========== DOUBLE BANNER SECTION (mainbb) ========== */
+
+.mainbb {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 10px;
+}
+
+.bb {
+    position: relative;
+    width: 600x;
+    max-width: 100%;
+    border-radius: 24px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.bbimg {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 24px;
+    transition: transform 0.4s ease, filter 0.3s ease;
+}
+
+.bb:hover .bbimg {
+    transform: scale(1.03);
+    filter: brightness(1.05) saturate(1.1);
+}
+
+.btnbb {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    color: #000;
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.btnbb:hover {
+    background: #674bd2;
+    color: #fff;
+    transform: translateX(-50%) scale(1.05);
+}
+
+
+@media (max-width: 1200px) {
+    .mainbb {
+        width: 95%;
+        gap: 20px;
+    }
+    .bb {
+        flex: 1 1 45%;
+        max-width: 420px;
+    }
+}
+
+
+@media (max-width: 992px) {
+    .mainbb {
+        width: 95%;
+        gap: 18px;
+    }
+    .bb {
+        flex: 1 1 80%;
+        max-width: 380px;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .mainbb {
+        width: 95%;
+        gap: 15px;
+        margin: 25px auto;
+    }
+    .bb {
+        width: 100%;
+        max-width: 340px;
+    }
+    .bbimg {
+        width: 100%;
+        height: auto;
+    }
+    .btnbb {
+        bottom: 14px;
+        padding: 8px 18px;
+        font-size: 0.8rem;
+    }
+}
+
+
+
+@media (max-width: 480px) {
+    .mainbb {
+        width: 98%;
+        gap: 12px;
+    }
+    .bb {
+        max-width: 280px;
+    }
+    .btnbb {
+        padding: 6px 14px;
+        font-size: 0.75rem;
+        bottom: 10px;
+    }
+}
+
+
+@media (max-width: 320px) {
+    .bb {
+        max-width: 240px;
+    }
+    .btnbb {
+        font-size: 0.7rem;
+        padding: 5px 12px;
+    }
+}
+
+
+#cart-panel {
+    position: fixed;
+    top: 0;
+    right: -350px;
+    width: 350px;
+    height: 100%;
+    background: #1d1f2a;
+    box-shadow: -3px 0 10px rgba(0, 0, 0, 0.2);
+    transition: right 0.3s ease;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+}
+
+#cart-panel.open {
+    right: 0;
+}
+
+#cart-header {
+    background: #674bd2;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#close-cart {
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+#cart-items {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+}
+
+.cart-item img {
+    width: 60px;
+    height: 60px;
+    margin-right: 10px;
+    object-fit: contain;
+}
+
+.cart-item-details {
+    flex: 1;
+}
+
+.cart-item-details h4 {
+    margin: 0 0 5px;
+    font-size: 15px;
+}
+
+.cart-item-details .price {
+    color: white;
+    font-weight: bold;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    margin-top: 5px;
+}
+
+.quantity-controls button {
+    background: #eee;
+    border: none;
+    padding: 4px 10px;
+    margin: 0 5px;
+    cursor: pointer;
+}
+
+.remove-item {
+    color: #ffffff;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#cart-footer {
+    padding: 15px;
+    border-top: 1px solid #ddd;
+}
+
+#cart-total {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#checkout-btn,
+#view-cart {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+    background-color: #6330eb;
+    color: white;
+    border: none;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#checkout-btn:hover,
+#view-cart:hover {
+    background-color: #6330eb;
+}
+
+
+@media (max-width: 1200px) {
+    .services {
+        width: 95%;
+        gap: 30px;
+    }
+    .services img {
+        width: 90%;
+    }
+    .section-text {
+        width: 90%;
+    }
+}
+
+
+@media (max-width: 1024px) {
+    body,
+    .home,
+    .services,
+    .cards,
+    .mainbb,
+    .section-text,
+    .section-links,
+    .row,
+    .col,
+    .card,
+    .bb,
+    .slider {
+        text-align: center !important;
+        justify-content: center !important;
+        align-items: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+    /* کارت‌ها به صورت ستونی */
+    .cards {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 25px !important;
+    }
+    .card {
+        width: 90% !important;
+        max-width: 400px !important;
+    }
+    /* بنرهای دوگانه به صورت ستونی */
+    .mainbb {
+        flex-direction: column !important;
+        gap: 20px !important;
+    }
+    .bb:first-child,
+    .bb:last-child {
+        width: 90% !important;
+        max-width: 500px !important;
+        height: auto !important;
+        aspect-ratio: 580 / 260;
+    }
+    .btnbb1,
+    .btnbb2 {
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        bottom: 15px !important;
+    }
+    /* بخش services به صورت ستونی */
+    .services {
+        flex-direction: column !important;
+        width: 100% !important;
+        padding: 20px !important;
+    }
+    .section-image {
+        display: none !important;
+        /* پنهان کردن تصویر در تبلت و موبایل */
+    }
+    .section-text {
+        width: 90% !important;
+        text-align: center !important;
+        padding: 10px !important;
+    }
+    .section-links {
+        flex-direction: row !important;
+        justify-content: center !important;
+        gap: 15px !important;
+        flex-wrap: wrap !important;
+    }
+    /* بنر بزرگ */
+    #bbn {
+        width: 95% !important;
+        margin: 20px auto !important;
+    }
+    /* اسلایدر */
+    .home {
+        height: 70vh;
+        min-height: 480px;
+    }
+    .slide {
+        background-size: cover;
+    }
+    /* حذف دات‌های اسلایدر */
+    .dots {
+        display: none !important;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .home {
+        height: 55vh;
+        min-height: 320px;
+    }
+    .slide {
+        background-size: cover;
+    }
+    .content h2 {
+        font-size: 1.3rem !important;
+    }
+    .content p {
+        font-size: 0.85rem !important;
+    }
+    .btn {
+        padding: 8px 25px !important;
+        font-size: 0.85rem !important;
+    }
+
+    .card {
+        width: 95% !important;
+        max-width: 320px !important;
+    }
+    .cardcont h2 {
+        font-size: 16px !important;
+    }
+    .cardcont p {
+        font-size: 13px !important;
+        margin: 15px 10px 20px 10px !important;
+        color: #e8e8e8 !important;
+    }
+    .btn3 {
+        padding: 10px !important;
+    }
+    .btns {
+        font-size: 12px !important;
+        padding: 6px 15px !important;
+        white-space: normal !important;
+    }
+    /* بخش متن و دکمه‌ها */
+    .section-text h3 {
+        font-size: 1.6rem !important;
+    }
+    .section-text p {
+        font-size: 0.95rem !important;
+        line-height: 32px !important;
+    }
+    .section-links .first-button,
+    .section-links .second-button {
+        font-size: 0.9rem !important;
+        padding: 6px 14px !important;
+    }
+    /* بنرهای دوگانه */
+    .bb:first-child,
+    .bb:last-child {
+        width: 95% !important;
+    }
+    .btnbb1,
+    .btnbb2 {
+        padding: 6px 18px !important;
+        font-size: 12px !important;
+    }
+}
+
+
+
+@media (max-width: 480px) {
+    .home {
+        height: 50vh;
+        min-height: 280px;
+    }
+    .slide {
+        height: 50vh;
+    }
+    .content h2 {
+        font-size: 1.1rem !important;
+    }
+    .content p {
+        font-size: 0.7rem !important;
+    }
+    .section-text h3 {
+        font-size: 1.3rem !important;
+    }
+    .section-text p {
+        font-size: 0.85rem !important;
+        line-height: 28px !important;
+    }
+    .first-button,
+    .second-button {
+        font-size: 0.8rem !important;
+        padding: 5px 12px !important;
+    }
+    .cardcont h2 {
+        font-size: 14px !important;
+    }
+    .cardcont p {
+        font-size: 12px !important;
+    }
+    .btns {
+        font-size: 11px !important;
+        padding: 5px 12px !important;
+    }
+}
+
+
+/* رفع مشکل نمایش سه نقطه (dots) در موبایل و تبلت - مخفی شوند */
+
+@media (max-width: 1024px) {
+    .dots {
+        display: none !important;
+    }
+}
+
+
+/* اطمینان از عدم خروج از صفحه در همه دستگاه‌ها */
+
+* {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+
+/* حذف فاصله‌های اضافی بین اسلایدر و محتوای بعدی */
+
+.home+br,
+.slider+br,
+header+br {
+    display: none !important;
+}
+
+.services {
+    margin-top: 0 !important;
+    padding-top: 15px !important;
+}
+
+
+/* رنگ متن کارت‌ها در موبایل و تبلت خوانا */
+
+@media (max-width: 1024px) {
+    .cardcont p {
+        color: #e8e8e8 !important;
+    }
+    .cardcont h2 {
+        color: #A961D9 !important;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* عنوان بخش‌ها */
+body.light-mode .titr1 {
+    color: #674bd2 !important;
+}
+
+/* بخش services (بعد از اسلایدر) */
+body.light-mode .services .section-text .gaming-text {
+    color: #5a5c6e !important;
+    border-bottom-color: rgba(103, 75, 210, 0.2);
+}
+
+body.light-mode .services:hover .section-text .gaming-text {
+    color: #2d2f42 !important;
+}
+
+body.light-mode .services .section-text .gaming-title {
+    color: #1a1c2e !important;
+}
+
+body.light-mode .services:hover .section-text .gaming-title {
+    color: #674bd2 !important;
+}
+
+/* دکمه‌های بخش services */
+body.light-mode .section-links .first-button {
+    background: linear-gradient(135deg, #674bd2 0%, #8b5cf6 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 12px rgba(103, 75, 210, 0.3);
+}
+
+body.light-mode .section-links .second-button {
+    background: rgba(103, 75, 210, 0.08) !important;
+    color: #674bd2 !important;
+    border: 1px solid rgba(103, 75, 210, 0.25);
+}
+
+body.light-mode .section-links .second-button:hover {
+    background: rgba(103, 75, 210, 0.15) !important;
+    color: #4a2db0 !important;
+}
+
+/* بنرهای دوتایی (mainbb) */
+body.light-mode .bb {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .bb:hover {
+    box-shadow: 0 18px 38px rgba(103, 75, 210, 0.2);
+}
+
+body.light-mode .btnbb {
+    background: #ffffff;
+    color: #674bd2;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-weight: 700;
+}
+
+body.light-mode .btnbb:hover {
+    background: #674bd2;
+    color: #ffffff;
+}
+
+/* اسلایدر - فقط متن و دکمه‌ها */
+body.light-mode .home .slide .content h2,
+body.light-mode .home .slide .content p {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+body.light-mode .home .slider .prev,
+body.light-mode .home .slider .next {
+    background: rgba(255, 255, 255, 0.9);
+    color: #674bd2;
+    backdrop-filter: blur(4px);
+}
+
+body.light-mode .home .slider .prev:hover,
+body.light-mode .home .slider .next:hover {
+    background: #ffffff;
+    color: #4a2db0;
+}
+
+body.light-mode .home .slider .dots span {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+body.light-mode .home .slider .dots span.active {
+    background: #674bd2;
+}
+
+/* بنر بزرگ وسط */
+body.light-mode #bbn {
+    filter: brightness(0.98) contrast(1.02);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+
+
+
+
+/* ========== LIGHT MODE - CARDS (مقالات و اخبار) ========== */
+/* دقیقاً مشابه دارک مود، اما با رنگ‌های لایت */
+
+body.light-mode .cards .card {
+    box-shadow: 5px 4px 4px rgba(0, 0, 0, 0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    transform: translateY(0) scale(1);
+    background-color: #ffffff;
+    border: 1px solid rgba(103, 75, 210, 0.1);
+}
+
+body.light-mode .cards .card:hover {
+    transform: translateY(-8px) scale(1.07);
+    box-shadow: 0 12px 30px rgba(103, 75, 210, 0.35);
+    z-index: 10;
+    border: 1px solid rgba(103, 75, 210, 0.4);
+}
+
+body.light-mode .cards:hover .card {
+    filter: brightness(0.85) saturate(0.8);
+    transition: all 0.35s ease;
+}
+
+body.light-mode .cards .card:hover {
+    filter: brightness(1) saturate(1);
+}
+body.light-mode .card-image {
+    width: 100%;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+body.light-mode .card:hover .card-image {
+    transform: scale(1.06);
+    filter: brightness(0.98) contrast(1.05);
+}
+
+body.light-mode .cardcont {
+    line-height: 1.5rem;
+    padding: 15px;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+body.light-mode .cardcont h2 {
+    transition: all 0.3s ease;
+    font-size: 20px;
+    color: #1a1c2e;
+}
+
+body.light-mode .card:hover .cardcont h2 {
+    color: #674bd2 !important;
+}
+
+body.light-mode .cardcont p {
+    transition: all 0.3s ease;
+    margin-top: 30px;
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-bottom: 40px;
+    font-size: 14px;
+    color: #5a5c6e;
+}
+
+body.light-mode .card:hover .cardcont p {
+    color: #2d2f42;
+}
+
+body.light-mode .btn3 {
+    text-align: center;
+    align-items: center;
+    background-color: #ffffff;
+    border-radius: 0 0 20px 20px;
+    padding: 15px;
+}
+
+body.light-mode .btns {
+    background: linear-gradient(0deg, rgba(103, 75, 210, 1) 0%, rgba(140, 90, 230, 1) 100%);
+    border-radius: 6px;
+    box-shadow: rgba(103, 75, 210, 0.2) 0 2px 8px;
+    color: #ffffff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    line-height: 1;
+    overflow: hidden;
+    padding: 0 20px;
+    position: relative;
+    text-align: center;
+    vertical-align: top;
+    white-space: nowrap;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+body.light-mode .btns:hover {
+    box-shadow: rgba(103, 75, 210, 0.5) 0 3px 12px;
+    transform: scale(1.08);
+    box-shadow: 0 0 16px rgba(103, 75, 210, 0.5);
+}
+
+
+body.light-mode .cardcont h2 {
+    transition: all 0.3s ease;
+    font-size: 20px;
+    color: #000000 !important;  /* مشکی شدن عنوان کارت‌ها */
+}
+/* عنوان بخش در لایت مود */
+body.light-mode .titr1 {
+    color: #674bd2 !important;
+}
+
+
+
+
+
+
+
+
+
+/* ===================================
+   LIGHT MODE GAMING BACKGROUND
+=================================== */
+
+body.light-mode {
+    background: #faf8ff;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Aurora Layer */
+body.light-mode::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(circle at 15% 20%,
+            rgba(139, 92, 246, 0.18) 0,
+            transparent 28%),
+
+        radial-gradient(circle at 85% 35%,
+            rgba(236, 72, 153, 0.14) 0,
+            transparent 25%),
+
+        radial-gradient(circle at 50% 85%,
+            rgba(59, 130, 246, 0.15) 0,
+            transparent 30%);
+
+    filter: blur(80px);
+
+    animation: auroraMove 18s ease-in-out infinite alternate;
+}
+
+
+/* Aurora Animation */
+@keyframes auroraMove {
+
+    0% {
+        transform:
+            translate(0px, 0px)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            translate(-40px, 30px)
+            scale(1.15);
+    }
+
+    100% {
+        transform:
+            translate(50px, -30px)
+            scale(0.95);
+    }
+}
+
+@media (max-width: 1024px) {
+    body.light-mode .cardcont h2,
+    body.light-mode .cardcont p {
+        color: #000000 !important;
+    }
+}
